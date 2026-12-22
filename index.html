@@ -209,5 +209,38 @@ function render(){
 }
 render();
 </script>
-</body>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getFirestore
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCQnDliaIO-rWfNq9KokxneYETei3gR2k6c",
+  authDomain: "ff-code-center.firebaseapp.com",
+  projectId: "ff-code-center",
+  storageBucket: "ff-code-center.firebasestorage.app",
+  messagingSenderId: "116509866658",
+  appId: "1:116509866658:web:2ecaf377a9fa09daa4f5fb",
+  measurementId: "G-RENGEVD3HT"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+const db = getFirestore(app);
+
+window.auth = auth;
+window.googleProvider = googleProvider;
+window.db = db;
+
+console.log("QUICK DEATH conectado ao Firebase!");
+</script> </body>
 </html>
