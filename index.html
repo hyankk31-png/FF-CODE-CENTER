@@ -10,7 +10,7 @@
 body{margin:0;background:#09070d;color:white;font-family:Arial}
 header{padding:20px 6%;background:#120d19;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #382143}
 .logo{font-size:23px;font-weight:900;color:#cf55ff}
-button{padding:11px 15px;border:0;border-radius:8px;cursor:pointer;font-weight:bold}
+button{padding:11px 15px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;margin:4px}
 .purple{background:#bd42ed;color:white}
 .dark{background:#302339;color:white}
 .red{background:#b52d43;color:white}
@@ -19,13 +19,14 @@ main{max-width:1100px;margin:auto;padding:25px}
 .hero h1{font-size:45px;margin:0}
 .hero span{color:#cb49ff}
 input,textarea,select{width:100%;padding:13px;background:#17121e;color:white;border:1px solid #493052;border-radius:8px;margin:7px 0}
-textarea{min-height:110px;resize:vertical}
+textarea{min-height:110px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
 .card,.panel{background:#15111b;border:1px solid #392543;border-radius:12px;padding:18px;margin:15px 0}
 .tag{color:#d36aff;font-size:12px;font-weight:bold}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
 .admin{display:none}
 #notice{color:#d8a0ff}
+#login-area{max-width:350px;margin:30px auto;padding:20px;background:#171326;border-radius:15px;text-align:center}
 </style>
 </head>
 <body>
@@ -67,6 +68,18 @@ textarea{min-height:110px;resize:vertical}
 <div id="contents" class="grid"></div>
 </main>
 
+<div id="login-area">
+<h2>QUICK DEATH</h2>
+<p>Entre ou crie sua conta</p>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="password" type="password" placeholder="Sua senha">
+<button id="register" class="purple">Criar conta</button>
+<button id="login" class="dark">Entrar</button>
+<button id="google" class="purple">Entrar com Google</button>
+<button id="logout" class="red" style="display:none">Sair</button>
+<p id="status">Você não está conectado.</p>
+</div>
+
 <script>
 const starter=[
 {name:"Script Lua educativo",game:"Roblox",description:"Exemplo básico para aprender programação Lua.",code:'print("Olá, Roblox!")'},
@@ -78,254 +91,232 @@ let items=[];
 let editing=-1;
 
 try{
- const saved=localStorage.getItem("qd_contents");
- items=saved?JSON.parse(saved):starter;
- if(!Array.isArray(items))items=starter;
+const saved=localStorage.getItem("qd_contents");
+items=saved?JSON.parse(saved):starter;
+if(!Array.isArray(items))items=starter;
 }catch(e){items=starter}
 
 function persist(){
- localStorage.setItem("qd_contents",JSON.stringify(items));
+localStorage.setItem("qd_contents",JSON.stringify(items));
 }
 
 function toggleAdmin(){
- const panel=document.getElementById("admin");
- panel.style.display=panel.style.display==="block"?"none":"block";
- render();
+const panel=document.getElementById("admin");
+panel.style.display=panel.style.display==="block"?"none":"block";
+render();
 }
 
 function clearForm(){
- editing=-1;
- document.getElementById("name").value="";
- document.getElementById("description").value="";
- document.getElementById("code").value="";
- document.getElementById("game").value="Roblox";
- document.getElementById("formTitle").textContent="Adicionar conteúdo";
+editing=-1;
+document.getElementById("name").value="";
+document.getElementById("description").value="";
+document.getElementById("code").value="";
+document.getElementById("game").value="Roblox";
+document.getElementById("formTitle").textContent="Adicionar conteúdo";
 }
 
 function saveContent(){
- const name=document.getElementById("name").value.trim();
- const game=document.getElementById("game").value;
- const description=document.getElementById("description").value.trim();
- const code=document.getElementById("code").value;
- if(!name||!description||!code.trim()){
-  alert("Preencha todos os campos.");
-  return;
- }
- const item={name,game,description,code};
- if(editing<0)items.unshift(item);
- else items[editing]=item;
- persist();
- clearForm();
- render();
- document.getElementById("notice").textContent="Conteúdo salvo neste navegador!";
+const name=document.getElementById("name").value.trim();
+const game=document.getElementById("game").value;
+const description=document.getElementById("description").value.trim();
+const code=document.getElementById("code").value;
+
+if(!name||!description||!code.trim()){
+alert("Preencha todos os campos.");
+return;
+}
+
+const item={name,game,description,code};
+if(editing<0)items.unshift(item);
+else items[editing]=item;
+
+persist();
+clearForm();
+render();
+document.getElementById("notice").textContent="Conteúdo salvo neste navegador!";
 }
 
 function editContent(index){
- const item=items[index];
- editing=index;
- document.getElementById("name").value=item.name;
- document.getElementById("game").value=item.game;
- document.getElementById("description").value=item.description;
- document.getElementById("code").value=item.code;
- document.getElementById("formTitle").textContent="Editar conteúdo";
- window.scrollTo({top:0,behavior:"smooth"});
+const item=items[index];
+editing=index;
+document.getElementById("name").value=item.name;
+document.getElementById("game").value=item.game;
+document.getElementById("description").value=item.description;
+document.getElementById("code").value=item.code;
+document.getElementById("formTitle").textContent="Editar conteúdo";
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function deleteContent(index){
- if(!confirm("Deseja excluir este conteúdo?"))return;
- items.splice(index,1);
- persist();
- render();
+if(!confirm("Deseja excluir este conteúdo?"))return;
+items.splice(index,1);
+persist();
+render();
 }
 
 function copyContent(index){
- navigator.clipboard.writeText(items[index].code)
- .then(()=>alert("Copiado!"))
- .catch(()=>alert("Não foi possível copiar."));
+navigator.clipboard.writeText(items[index].code)
+.then(()=>alert("Copiado!"))
+.catch(()=>alert("Não foi possível copiar."));
 }
 
 function downloadContent(index){
- const item=items[index];
- const blob=new Blob([item.code],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download=item.name.replace(/[^a-z0-9]/gi,"_")+".txt";
- a.click();
- URL.revokeObjectURL(url);
+const item=items[index];
+const blob=new Blob([item.code],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download=item.name.replace(/[^a-z0-9]/gi,"_")+".txt";
+a.click();
+URL.revokeObjectURL(url);
 }
 
 function render(){
- const query=document.getElementById("search").value.toLowerCase();
- const contents=document.getElementById("contents");
- const manage=document.getElementById("manage");
- contents.innerHTML="";
- manage.innerHTML="";
- items.forEach((item,index)=>{
-  const matches=(item.name+" "+item.game+" "+item.description).toLowerCase().includes(query);
-  if(matches){
-   const card=document.createElement("div");
-   card.className="card";
-   const tag=document.createElement("div");
-   tag.className="tag";
-   tag.textContent=item.game.toUpperCase();
-   const title=document.createElement("h3");
-   title.textContent=item.name;
-   const desc=document.createElement("p");
-   desc.textContent=item.description;
-   const actions=document.createElement("div");
-   actions.className="actions";
-   const copy=document.createElement("button");
-   copy.className="purple";
-   copy.textContent="COPIAR";
-   copy.onclick=()=>copyContent(index);
-   const download=document.createElement("button");
-   download.className="dark";
-   download.textContent="BAIXAR";
-   download.onclick=()=>downloadContent(index);
-   actions.append(copy,download);
-   card.append(tag,title,desc,actions);
-   contents.append(card);
-  }
+const query=document.getElementById("search").value.toLowerCase();
+const contents=document.getElementById("contents");
+const manage=document.getElementById("manage");
+contents.innerHTML="";
+manage.innerHTML="";
 
-  const adminCard=document.createElement("div");
-  adminCard.className="card";
-  const adminTitle=document.createElement("strong");
-  adminTitle.textContent=item.name;
-  const edit=document.createElement("button");
-  edit.className="dark";
-  edit.textContent="EDITAR";
-  edit.onclick=()=>editContent(index);
-  const del=document.createElement("button");
-  del.className="red";
-  del.textContent="EXCLUIR";
-  del.onclick=()=>deleteContent(index);
-  const actions=document.createElement("div");
-  actions.className="actions";
-  actions.append(edit,del);
-  adminCard.append(adminTitle,actions);
-  manage.append(adminCard);
- });
+items.forEach((item,index)=>{
+if((item.name+" "+item.game+" "+item.description).toLowerCase().includes(query)){
+const card=document.createElement("div");
+card.className="card";
+
+const tag=document.createElement("div");
+tag.className="tag";
+tag.textContent=item.game.toUpperCase();
+
+const title=document.createElement("h3");
+title.textContent=item.name;
+
+const desc=document.createElement("p");
+desc.textContent=item.description;
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const copy=document.createElement("button");
+copy.className="purple";
+copy.textContent="COPIAR";
+copy.onclick=()=>copyContent(index);
+
+const download=document.createElement("button");
+download.className="dark";
+download.textContent="BAIXAR";
+download.onclick=()=>downloadContent(index);
+
+actions.append(copy,download);
+card.append(tag,title,desc,actions);
+contents.append(card);
 }
+
+const adminCard=document.createElement("div");
+adminCard.className="card";
+
+const adminTitle=document.createElement("strong");
+adminTitle.textContent=item.name;
+
+const edit=document.createElement("button");
+edit.className="dark";
+edit.textContent="EDITAR";
+edit.onclick=()=>editContent(index);
+
+const del=document.createElement("button");
+del.className="red";
+del.textContent="EXCLUIR";
+del.onclick=()=>deleteContent(index);
+
+adminCard.append(adminTitle,edit,del);
+manage.append(adminCard);
+});
+}
+
 render();
 </script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
-import {
-  getAuth,
-  GoogleAuthProvider
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-import {
-  getFirestore
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
- const firebaseConfig = {
-  apiKey: "AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
-  authDomain: "ff-code-center.firebaseapp.com",
-  projectId: "ff-code-center",
-  storageBucket: "ff-code-center.firebasestorage.app",
-  messagingSenderId: "116509866658",
-  appId: "1:116509866658:web:2ecaf377a9fa09daa4f5fb",
-  measurementId: "G-RENGEVD3HT"
-};
-
-const app = initializeApp(firebaseConfig);
-
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-const db = getFirestore(app);
-
-window.auth = auth;
-window.googleProvider = googleProvider;
-window.db = db;
-
-console.log("QUICK DEATH conectado ao Firebase!");
-</script> 
-<div id="login-area" style="max-width:350px;margin:30px auto;padding:20px;background:#171326;color:white;border-radius:15px;text-align:center;">
-  <h2>QUICK DEATH</h2>
-  <p>Entre ou crie sua conta</p>
-
-  <input id="email" type="email" placeholder="Seu e-mail"
-    style="width:90%;padding:12px;margin:6px;border-radius:8px;">
-
-  <input id="password" type="password" placeholder="Sua senha"
-    style="width:90%;padding:12px;margin:6px;border-radius:8px;">
-
-  <button id="register" style="padding:12px;margin:5px;">Criar conta</button>
-  <button id="login" style="padding:12px;margin:5px;">Entrar</button>
-  <button id="google" style="padding:12px;margin:5px;">Entrar com Google</button>
-  <button id="logout" style="padding:12px;margin:5px;display:none;">Sair</button>
-
-  <p id="status">Você não está conectado.</p>
-</div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+getAuth,
+GoogleAuthProvider,
+signInWithPopup,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+import {getFirestore}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+// CONFIGURAÇÃO FIREBASE
 const firebaseConfig = {
-  apiKey: "AIzaSyCQnDliaIO-rWfNq9KokxneYETei3gR2k6c",
-  authDomain: "ff-code-center.firebaseapp.com",
-  projectId: "ff-code-center",
-  storageBucket: "ff-code-center.firebasestorage.app",
-  messagingSenderId: "116509866658",
-  appId: "1:116509866658:web:2ecaf377a9fa09daa4f5fb",
-  measurementId: "G-RENGEVD3HT"
+apiKey: "AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
+authDomain: "ff-code-center.firebaseapp.com",
+projectId: "ff-code-center",
+storageBucket: "ff-code-center.firebasestorage.app",
+messagingSenderId: "116509866658",
+appId: "1:116509866658:web:2ecaf377a9fa09daa4f5fb",
+measurementId: "G-RENGEVD3HT"
 };
 
+// INICIALIZAÇÃO ÚNICA
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const status = document.getElementById("status");
 
-document.getElementById("register").onclick = async () => {
-  try {
-    await createUserWithEmailAndPassword(auth, email.value, password.value);
-  } catch (e) {
-    status.textContent = "Erro: " + e.message;
-  }
+document.getElementById("register").onclick=async()=>{
+try{
+await createUserWithEmailAndPassword(auth,email.value,password.value);
+}catch(e){
+status.textContent="Erro: "+e.message;
+}
 };
 
-document.getElementById("login").onclick = async () => {
-  try {
-    await signInWithEmailAndPassword(auth, email.value, password.value);
-  } catch (e) {
-    status.textContent = "Erro: " + e.message;
-  }
+document.getElementById("login").onclick=async()=>{
+try{
+await signInWithEmailAndPassword(auth,email.value,password.value);
+}catch(e){
+status.textContent="Erro: "+e.message;
+}
 };
 
-document.getElementById("google").onclick = async () => {
-  try {
-    await signInWithPopup(auth, provider);
-  } catch (e) {
-    status.textContent = "Erro: " + e.message;
-  }
+document.getElementById("google").onclick=async()=>{
+try{
+await signInWithPopup(auth,provider);
+}catch(e){
+status.textContent="Erro: "+e.code+" - "+e.message;
+}
 };
 
-document.getElementById("logout").onclick = () => signOut(auth);
+document.getElementById("logout").onclick=async()=>{
+try{
+await signOut(auth);
+}catch(e){
+status.textContent="Erro: "+e.message;
+}
+};
 
-onAuthStateChanged(auth, user => {
-  if (user) {
-    status.textContent = "Conectado: " + user.email;
-    document.getElementById("logout").style.display = "inline-block";
-  } else {
-    status.textContent = "Você não está conectado.";
-    document.getElementById("logout").style.display = "none";
-  }
+onAuthStateChanged(auth,user=>{
+if(user){
+status.textContent="Conectado: "+user.email;
+document.getElementById("logout").style.display="inline-block";
+}else{
+status.textContent="Você não está conectado.";
+document.getElementById("logout").style.display="none";
+}
 });
+
+console.log("QUICK DEATH conectado ao Firebase!",db);
 </script>
+
 </body>
 </html>
