@@ -242,5 +242,90 @@ window.googleProvider = googleProvider;
 window.db = db;
 
 console.log("QUICK DEATH conectado ao Firebase!");
-</script> </body>
+</script> 
+<div id="login-area" style="max-width:350px;margin:30px auto;padding:20px;background:#171326;color:white;border-radius:15px;text-align:center;">
+  <h2>QUICK DEATH</h2>
+  <p>Entre ou crie sua conta</p>
+
+  <input id="email" type="email" placeholder="Seu e-mail"
+    style="width:90%;padding:12px;margin:6px;border-radius:8px;">
+
+  <input id="password" type="password" placeholder="Sua senha"
+    style="width:90%;padding:12px;margin:6px;border-radius:8px;">
+
+  <button id="register" style="padding:12px;margin:5px;">Criar conta</button>
+  <button id="login" style="padding:12px;margin:5px;">Entrar</button>
+  <button id="google" style="padding:12px;margin:5px;">Entrar com Google</button>
+  <button id="logout" style="padding:12px;margin:5px;display:none;">Sair</button>
+
+  <p id="status">Você não está conectado.</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCQnDliaIO-rWfNq9KokxneYETei3gR2k6c",
+  authDomain: "ff-code-center.firebaseapp.com",
+  projectId: "ff-code-center",
+  storageBucket: "ff-code-center.firebasestorage.app",
+  messagingSenderId: "116509866658",
+  appId: "1:116509866658:web:2ecaf377a9fa09daa4f5fb",
+  measurementId: "G-RENGEVD3HT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const status = document.getElementById("status");
+
+document.getElementById("register").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(auth, email.value, password.value);
+  } catch (e) {
+    status.textContent = "Erro: " + e.message;
+  }
+};
+
+document.getElementById("login").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(auth, email.value, password.value);
+  } catch (e) {
+    status.textContent = "Erro: " + e.message;
+  }
+};
+
+document.getElementById("google").onclick = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    status.textContent = "Erro: " + e.message;
+  }
+};
+
+document.getElementById("logout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    status.textContent = "Conectado: " + user.email;
+    document.getElementById("logout").style.display = "inline-block";
+  } else {
+    status.textContent = "Você não está conectado.";
+    document.getElementById("logout").style.display = "none";
+  }
+});
+</script>
+</body>
 </html>
