@@ -4,217 +4,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FF CODE CENTER</title>
-
+<title>QUICK DEATH | Gaming Hub</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10091c;
-  color: white;
-}
-
-header {
-  background: #1c1030;
-  padding: 22px;
-  text-align: center;
-  border-bottom: 2px solid #a855f7;
-}
-
-.logo {
-  font-size: 28px;
-  font-weight: 900;
-  color: #facc15;
-}
-
-header p {
-  color: #c4b5fd;
-}
-
-main {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
-}
-
-.banner {
-  background: linear-gradient(135deg,#581c87,#251044);
-  padding: 28px 18px;
-  border-radius: 15px;
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.banner h1 {
-  color: #facc15;
-  font-size: 27px;
-}
-
-.card {
-  background: #211432;
-  border: 1px solid #673b91;
-  border-radius: 13px;
-  padding: 18px;
-  margin-bottom: 18px;
-}
-
-.card h2 {
-  color: #facc15;
-}
-
-.code {
-  background: #10091c;
-  padding: 13px;
-  border-radius: 8px;
-  margin: 10px 0;
-  color: #d8b4fe;
-  letter-spacing: 2px;
-}
-
-.expired {
-  color: #fb7185;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-input {
-  width: 100%;
-  padding: 15px;
-  border-radius: 8px;
-  border: 1px solid #a855f7;
-  background: #10091c;
-  color: white;
-  margin: 10px 0;
-  outline: none;
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 8px;
-  background: #facc15;
-  color: #1c1030;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #fde047;
-}
-
-#resultado {
-  margin-top: 15px;
-  text-align: center;
-  color: #facc15;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #a78bfa;
-  font-size: 12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#09070d;color:#fff;font-family:Arial,sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#100c17;border-bottom:1px solid #302039;position:sticky;top:0}
+.logo{font-size:25px;font-weight:900;color:#c34aff;letter-spacing:2px}
+nav{display:flex;gap:20px}
+nav a{color:#ccc;text-decoration:none;font-size:14px}
+nav a:hover{color:#d45cff}
+.hero{text-align:center;padding:75px 15px 55px;background:radial-gradient(ellipse at top,#321044,#09070d 70%)}
+.hero h1{font-size:52px;margin:0;color:#fff}
+.hero h1 span{color:#cb45ff}
+.hero p{color:#aaa}
+.search{display:flex;max-width:600px;margin:30px auto;gap:8px}
+input,select{background:#17121e;color:white;border:1px solid #493052;border-radius:8px;padding:14px;outline:none}
+.search input{flex:1;min-width:0}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+.primary{background:#bd42ed;color:white}
+.container{max-width:1100px;margin:auto;padding:25px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.category{background:#17121e;color:white;border:1px solid #493052}
+.category.active,.category:hover{background:#bd42ed}
+h2{border-left:4px solid #c34aff;padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:17px}
+.card{background:#15111b;border:1px solid #302039;padding:20px;border-radius:13px;transition:.2s}
+.card:hover{border-color:#c34aff;transform:translateY(-3px)}
+.tag{color:#d36aff;font-size:12px;font-weight:bold}
+.card h3{margin-bottom:8px}
+.card p{color:#aaa;font-size:14px;line-height:1.5}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.copy{background:#bd42ed;color:white}
+.download{background:#292032;color:white;border:1px solid #634078}
+.empty{color:#aaa;display:none}
+footer{text-align:center;color:#777;padding:40px;border-top:1px solid #302039;margin-top:40px}
+@media(max-width:600px){header{padding:0 15px}nav{gap:9px}nav a{font-size:12px}.logo{font-size:19px}.hero h1{font-size:37px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">🔥 FF CODE CENTER</div>
-  <p>Central de consulta de códigos</p>
+<div class="logo">QUICK DEATH</div>
+<nav>
+<a href="#home">Início</a>
+<a href="#games">Jogos</a>
+<a href="#content">Scripts</a>
+</nav>
 </header>
 
-<main>
+<section class="hero" id="home">
+<h1>QUICK <span>DEATH</span></h1>
+<p>SEU UNIVERSO GAMER COMEÇA AQUI.</p>
+<div class="search">
+<input id="search" placeholder="Pesquisar scripts e ferramentas...">
+<button class="primary" onclick="render()">BUSCAR</button>
+</div>
+</section>
 
-  <section class="banner">
-    <h1>FREE FIRE CODES</h1>
-    <p>Consulte códigos antigos e descubra sua situação.</p>
-  </section>
+<main class="container" id="games">
+<h2>Categorias</h2>
+<div class="categories">
+<button class="category active" onclick="filter('Todos',this)">Todos</button>
+<button class="category" onclick="filter('Roblox',this)">Roblox</button>
+<button class="category" onclick="filter('Free Fire',this)">Free Fire</button>
+<button class="category" onclick="filter('Minecraft',this)">Minecraft</button>
+<button class="category" onclick="filter('Outros',this)">Outros</button>
+</div>
 
-  <section class="card">
-    <h2>📜 Códigos antigos</h2>
-
-    <div class="code">
-      FFXXXXYYYYZZ
-      <p class="expired">EXPIRADO — EXEMPLO</p>
-    </div>
-
-    <div class="code">
-      AABBCCDDEEFF
-      <p class="expired">EXPIRADO — EXEMPLO</p>
-    </div>
-
-    <div class="code">
-      1234ABCD5678
-      <p class="expired">EXPIRADO — EXEMPLO</p>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>🔎 Consultar código</h2>
-    <p>Digite um código para consultar.</p>
-
-    <input
-      type="text"
-      id="codigo"
-      placeholder="Digite seu código"
-      maxlength="32"
-    >
-
-    <button onclick="consultarCodigo()">
-      CONSULTAR CÓDIGO
-    </button>
-
-    <div id="resultado"></div>
-  </section>
-
-  <section class="card">
-    <h2>🎁 Resgate oficial</h2>
-    <p>
-      Acesse a página oficial da Garena para
-      consultar e resgatar códigos válidos.
-    </p>
-
-    <button onclick="window.open(
-      'https://reward.ff.garena.com/',
-      '_blank'
-    )">
-      ACESSAR RESGATE OFICIAL
-    </button>
-  </section>
-
+<h2 id="content">Conteúdos disponíveis</h2>
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty">Nenhum conteúdo encontrado.</p>
 </main>
 
 <footer>
-  FF CODE CENTER © 2026
-  <p>Projeto independente, não oficial da Garena.</p>
+<strong>QUICK DEATH</strong>
+<p>Plataforma independente de conteúdos e ferramentas gamer.</p>
+<p>© 2026 QUICK DEATH</p>
 </footer>
 
 <script>
-function consultarCodigo() {
-  const codigo = document
-    .getElementById("codigo")
-    .value.trim();
+const contents=[
+ {name:"Script Lua de exemplo",game:"Roblox",description:"Exemplo educativo de Lua para estudar programação.",code:'print("Olá, Roblox!")\nprint("Meu primeiro script Lua")'},
+ {name:"Configuração de sensibilidade",game:"Free Fire",description:"Modelo de configurações para personalização do jogo.",code:"Sensibilidade: personalize nas configurações oficiais do jogo."},
+ {name:"Comando de exemplo",game:"Minecraft",description:"Exemplo de comando para aprender a usar comandos no jogo.",code:"/time set day"},
+ {name:"Guia de ferramentas",game:"Outros",description:"Guia demonstrativo de ferramentas para jogos.",code:"QUICK DEATH - GUIA DE FERRAMENTAS"}
+];
 
-  const resultado =
-    document.getElementById("resultado");
+let selected="Todos";
 
-  if (!codigo) {
-    resultado.innerText =
-      "Digite um código primeiro!";
-    return;
-  }
-
-  resultado.innerText =
-    "Consulta demonstrativa. Não foi possível verificar a validade deste código.";
+function render(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const grid=document.getElementById("grid");
+ grid.innerHTML="";
+ let filtered=contents.filter(item=>
+ (selected==="Todos"||item.game===selected)&&
+ (item.name.toLowerCase().includes(query)||item.game.toLowerCase().includes(query))
+ );
+ document.getElementById("empty").style.display=filtered.length?"none":"block";
+ filtered.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const tag=document.createElement("div");
+  tag.className="tag";
+  tag.textContent=item.game.toUpperCase();
+  const title=document.createElement("h3");
+  title.textContent=item.name;
+  const description=document.createElement("p");
+  description.textContent=item.description;
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const copy=document.createElement("button");
+  copy.className="copy";
+  copy.textContent="COPIAR";
+  copy.onclick=()=>copyCode(index);
+  const download=document.createElement("button");
+  download.className="download";
+  download.textContent="BAIXAR";
+  download.onclick=()=>downloadCode(index);
+  actions.append(copy,download);
+  card.append(tag,title,description,actions);
+  grid.append(card);
+ });
 }
-</script>
 
+function getFiltered(){
+ const query=document.getElementById("search").value.toLowerCase();
+ return contents.filter(item=>
+ (selected==="Todos"||item.game===selected)&&
+ (item.name.toLowerCase().includes(query)||item.game.toLowerCase().includes(query))
+ );
+}
+
+function copyCode(index){
+ const item=getFiltered()[index];
+ if(item) navigator.clipboard.writeText(item.code)
+ .then(()=>alert("Conteúdo copiado!"))
+ .catch(()=>alert("Não foi possível copiar. Tente novamente."));
+}
+
+function downloadCode(index){
+ const item=getFiltered()[index];
+ if(!item)return;
+ const file=new Blob([item.code],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(file);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=item.name.replace(/[^a-z0-9]/gi,"_")+".txt";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+function filter(game,button){
+ selected=game;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
 </body>
 </html>
