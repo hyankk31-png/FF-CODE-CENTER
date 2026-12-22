@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF CODE CENTER</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10091c;
+  color: white;
+}
+
+header {
+  background: #1c1030;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 2px solid #a855f7;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  color: #facc15;
+}
+
+header p {
+  color: #c4b5fd;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+.banner {
+  background: linear-gradient(135deg,#581c87,#251044);
+  padding: 28px 18px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.banner h1 {
+  color: #facc15;
+  font-size: 27px;
+}
+
+.card {
+  background: #211432;
+  border: 1px solid #673b91;
+  border-radius: 13px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  color: #facc15;
+}
+
+.code {
+  background: #10091c;
+  padding: 13px;
+  border-radius: 8px;
+  margin: 10px 0;
+  color: #d8b4fe;
+  letter-spacing: 2px;
+}
+
+.expired {
+  color: #fb7185;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #a855f7;
+  background: #10091c;
+  color: white;
+  margin: 10px 0;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #facc15;
+  color: #1c1030;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #fde047;
+}
+
+#resultado {
+  margin-top: 15px;
+  text-align: center;
+  color: #facc15;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #a78bfa;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🔥 FF CODE CENTER</div>
+  <p>Central de consulta de códigos</p>
+</header>
+
+<main>
+
+  <section class="banner">
+    <h1>FREE FIRE CODES</h1>
+    <p>Consulte códigos antigos e descubra sua situação.</p>
+  </section>
+
+  <section class="card">
+    <h2>📜 Códigos antigos</h2>
+
+    <div class="code">
+      FFXXXXYYYYZZ
+      <p class="expired">EXPIRADO — EXEMPLO</p>
+    </div>
+
+    <div class="code">
+      AABBCCDDEEFF
+      <p class="expired">EXPIRADO — EXEMPLO</p>
+    </div>
+
+    <div class="code">
+      1234ABCD5678
+      <p class="expired">EXPIRADO — EXEMPLO</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔎 Consultar código</h2>
+    <p>Digite um código para consultar.</p>
+
+    <input
+      type="text"
+      id="codigo"
+      placeholder="Digite seu código"
+      maxlength="32"
+    >
+
+    <button onclick="consultarCodigo()">
+      CONSULTAR CÓDIGO
+    </button>
+
+    <div id="resultado"></div>
+  </section>
+
+  <section class="card">
+    <h2>🎁 Resgate oficial</h2>
+    <p>
+      Acesse a página oficial da Garena para
+      consultar e resgatar códigos válidos.
+    </p>
+
+    <button onclick="window.open(
+      'https://reward.ff.garena.com/',
+      '_blank'
+    )">
+      ACESSAR RESGATE OFICIAL
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  FF CODE CENTER © 2026
+  <p>Projeto independente, não oficial da Garena.</p>
+</footer>
+
+<script>
+function consultarCodigo() {
+  const codigo = document
+    .getElementById("codigo")
+    .value.trim();
+
+  const resultado =
+    document.getElementById("resultado");
+
+  if (!codigo) {
+    resultado.innerText =
+      "Digite um código primeiro!";
+    return;
+  }
+
+  resultado.innerText =
+    "Consulta demonstrativa. Não foi possível verificar a validade deste código.";
+}
+</script>
+
+</body>
+</html>
