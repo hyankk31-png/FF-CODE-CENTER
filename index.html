@@ -3,320 +3,394 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QUICK DEATH</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUICK DEATH | Loja</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09070d;color:white;font-family:Arial}
-header{padding:20px 6%;background:#120d19;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #382143}
-.logo{font-size:23px;font-weight:900;color:#cf55ff}
-button{padding:11px 15px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;margin:4px}
-.purple{background:#bd42ed;color:white}
-.dark{background:#302339;color:white}
-.red{background:#b52d43;color:white}
-main{max-width:1100px;margin:auto;padding:25px}
-.hero{text-align:center;padding:45px 10px}
-.hero h1{font-size:45px;margin:0}
-.hero span{color:#cb49ff}
-input,textarea,select{width:100%;padding:13px;background:#17121e;color:white;border:1px solid #493052;border-radius:8px;margin:7px 0}
-textarea{min-height:110px}
+body{margin:0;background:#090b10;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:20px;background:#11151e;border-bottom:1px solid #252b38;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{margin:0;color:#7cff9b;font-size:23px}
+main{max-width:950px;margin:30px auto;padding:15px}
+.panel,.product,.order{background:#121722;border:1px solid #283244;border-radius:14px;padding:20px;margin-bottom:18px}
+button{background:#70f58e;color:#07100a;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px 3px}
+button.secondary{background:#283244;color:white}
+button.danger{background:#e34c5b;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+input{width:100%;padding:12px;margin:7px 0 12px;background:#090e17;color:white;border:1px solid #354258;border-radius:8px}
+label{color:#c7d0df;font-size:14px}
+.muted{color:#aab4c5;font-size:14px;line-height:1.5}
+.price{font-size:30px;color:#70f58e;font-weight:bold}
+.stock{color:#aab4c5}
+.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
-.card,.panel{background:#15111b;border:1px solid #392543;border-radius:12px;padding:18px;margin:15px 0}
-.tag{color:#d36aff;font-size:12px;font-weight:bold}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
-.admin{display:none}
-#notice{color:#d8a0ff}
-#login-area{max-width:350px;margin:30px auto;padding:20px;background:#171326;border-radius:15px;text-align:center}
+.status{color:#ffd66b;font-weight:bold}
+a{color:#70f58e}
+hr{border:0;border-top:1px solid #283244;margin:20px 0}
+#message{padding:12px;border-radius:8px;margin:12px 0;background:#202b3b;display:none}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">QUICK DEATH</div>
-<button class="purple" onclick="toggleAdmin()">PAINEL ADMIN</button>
+  <h1>QUICK DEATH</h1>
+  <div>
+    <span id="userEmail" class="muted"></span>
+    <button id="logoutBtn" class="secondary hidden">Sair</button>
+  </div>
 </header>
 
-<section class="hero">
-<h1>QUICK <span>DEATH</span></h1>
-<p>Seu universo gamer começa aqui.</p>
-<input id="search" placeholder="Pesquisar conteúdo..." oninput="render()" style="max-width:500px">
-</section>
-
 <main>
-<section id="admin" class="admin">
-<h2>PAINEL ADMINISTRATIVO</h2>
-<div class="panel">
-<h3 id="formTitle">Adicionar conteúdo</h3>
-<input id="name" placeholder="Nome do conteúdo">
-<select id="game">
-<option>Roblox</option>
-<option>Free Fire</option>
-<option>Minecraft</option>
-<option>Outros</option>
-</select>
-<textarea id="description" placeholder="Descrição"></textarea>
-<textarea id="code" placeholder="Cole o script ou conteúdo aqui"></textarea>
-<button class="purple" onclick="saveContent()">SALVAR CONTEÚDO</button>
-<button class="dark" onclick="clearForm()">LIMPAR</button>
-<p id="notice"></p>
-</div>
-<h3>Gerenciar publicações</h3>
-<div id="manage" class="grid"></div>
-</section>
+  <div id="message"></div>
 
-<h2>CONTEÚDOS DISPONÍVEIS</h2>
-<div id="contents" class="grid"></div>
+  <section id="loginSection" class="panel">
+    <h2>Bem-vindo à QUICK DEATH</h2>
+    <p class="muted">Faça login com sua conta Google para acessar a loja.</p>
+    <button id="loginBtn">Entrar com Google</button>
+  </section>
+
+  <section id="storeSection" class="hidden">
+    <h2>Loja</h2>
+    <p class="muted">Confira os produtos disponíveis e seus estoques.</p>
+    <div id="products" class="grid"></div>
+
+    <section class="panel">
+      <h2>Meus pedidos</h2>
+      <div id="myOrders" class="muted">Carregando pedidos...</div>
+    </section>
+  </section>
+
+  <section id="adminSection" class="hidden">
+    <hr>
+    <h2>⚙️ Painel administrativo</h2>
+    <p class="muted">Área exclusiva do administrador.</p>
+
+    <div class="panel">
+      <h3>Editar Clover Duels</h3>
+      <label>Preço em reais</label>
+      <input id="priceInput" type="number" min="0.01" step="0.01" value="0.20">
+      <label>Estoque disponível</label>
+      <input id="stockInput" type="number" min="0" step="1" value="1">
+      <button id="saveProductBtn">Salvar produto</button>
+    </div>
+
+    <div class="panel">
+      <h3>Pedidos de clientes</h3>
+      <div id="allOrders">Carregando pedidos...</div>
+    </div>
+  </section>
 </main>
 
-<div id="login-area">
-<h2>QUICK DEATH</h2>
-<p>Entre ou crie sua conta</p>
-<input id="email" type="email" placeholder="Seu e-mail">
-<input id="password" type="password" placeholder="Sua senha">
-<button id="register" class="purple">Criar conta</button>
-<button id="login" class="dark">Entrar</button>
-<button id="google" class="purple">Entrar com Google</button>
-<button id="logout" class="red" style="display:none">Sair</button>
-<p id="status">Você não está conectado.</p>
-</div>
-
-<script>
-const starter=[
-{name:"Script Lua educativo",game:"Roblox",description:"Exemplo básico para aprender programação Lua.",code:'print("Olá, Roblox!")'},
-{name:"Configuração de sensibilidade",game:"Free Fire",description:"Modelo de configuração personalizável.",code:"Personalize a sensibilidade nas configurações oficiais do jogo."},
-{name:"Comando de exemplo",game:"Minecraft",description:"Exemplo de comando.",code:"/time set day"}
-];
-
-let items=[];
-let editing=-1;
-
-try{
-const saved=localStorage.getItem("qd_contents");
-items=saved?JSON.parse(saved):starter;
-if(!Array.isArray(items))items=starter;
-}catch(e){items=starter}
-
-function persist(){
-localStorage.setItem("qd_contents",JSON.stringify(items));
-}
-
-function toggleAdmin(){
-const panel=document.getElementById("admin");
-panel.style.display=panel.style.display==="block"?"none":"block";
-render();
-}
-
-function clearForm(){
-editing=-1;
-document.getElementById("name").value="";
-document.getElementById("description").value="";
-document.getElementById("code").value="";
-document.getElementById("game").value="Roblox";
-document.getElementById("formTitle").textContent="Adicionar conteúdo";
-}
-
-function saveContent(){
-const name=document.getElementById("name").value.trim();
-const game=document.getElementById("game").value;
-const description=document.getElementById("description").value.trim();
-const code=document.getElementById("code").value;
-
-if(!name||!description||!code.trim()){
-alert("Preencha todos os campos.");
-return;
-}
-
-const item={name,game,description,code};
-if(editing<0)items.unshift(item);
-else items[editing]=item;
-
-persist();
-clearForm();
-render();
-document.getElementById("notice").textContent="Conteúdo salvo neste navegador!";
-}
-
-function editContent(index){
-const item=items[index];
-editing=index;
-document.getElementById("name").value=item.name;
-document.getElementById("game").value=item.game;
-document.getElementById("description").value=item.description;
-document.getElementById("code").value=item.code;
-document.getElementById("formTitle").textContent="Editar conteúdo";
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function deleteContent(index){
-if(!confirm("Deseja excluir este conteúdo?"))return;
-items.splice(index,1);
-persist();
-render();
-}
-
-function copyContent(index){
-navigator.clipboard.writeText(items[index].code)
-.then(()=>alert("Copiado!"))
-.catch(()=>alert("Não foi possível copiar."));
-}
-
-function downloadContent(index){
-const item=items[index];
-const blob=new Blob([item.code],{type:"text/plain;charset=utf-8"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download=item.name.replace(/[^a-z0-9]/gi,"_")+".txt";
-a.click();
-URL.revokeObjectURL(url);
-}
-
-function render(){
-const query=document.getElementById("search").value.toLowerCase();
-const contents=document.getElementById("contents");
-const manage=document.getElementById("manage");
-contents.innerHTML="";
-manage.innerHTML="";
-
-items.forEach((item,index)=>{
-if((item.name+" "+item.game+" "+item.description).toLowerCase().includes(query)){
-const card=document.createElement("div");
-card.className="card";
-
-const tag=document.createElement("div");
-tag.className="tag";
-tag.textContent=item.game.toUpperCase();
-
-const title=document.createElement("h3");
-title.textContent=item.name;
-
-const desc=document.createElement("p");
-desc.textContent=item.description;
-
-const actions=document.createElement("div");
-actions.className="actions";
-
-const copy=document.createElement("button");
-copy.className="purple";
-copy.textContent="COPIAR";
-copy.onclick=()=>copyContent(index);
-
-const download=document.createElement("button");
-download.className="dark";
-download.textContent="BAIXAR";
-download.onclick=()=>downloadContent(index);
-
-actions.append(copy,download);
-card.append(tag,title,desc,actions);
-contents.append(card);
-}
-
-const adminCard=document.createElement("div");
-adminCard.className="card";
-
-const adminTitle=document.createElement("strong");
-adminTitle.textContent=item.name;
-
-const edit=document.createElement("button");
-edit.className="dark";
-edit.textContent="EDITAR";
-edit.onclick=()=>editContent(index);
-
-const del=document.createElement("button");
-del.className="red";
-del.textContent="EXCLUIR";
-del.onclick=()=>deleteContent(index);
-
-adminCard.append(adminTitle,edit,del);
-manage.append(adminCard);
-});
-}
-
-render();
-</script>
-
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-getAuth,
-GoogleAuthProvider,
-signInWithPopup,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+  getAuth, GoogleAuthProvider, signInWithRedirect,
+  getRedirectResult, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, addDoc, collection,
+  query, where, orderBy, onSnapshot, serverTimestamp,
+  runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {getFirestore}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-// CONFIGURAÇÃO FIREBASE
+/* CONFIGURAÇÃO FIREBASE */
 const firebaseConfig = {
-apiKey: "AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
-authDomain: "ff-code-center.firebaseapp.com",
-projectId: "ff-code-center",
-storageBucket: "ff-code-center.firebasestorage.app",
-messagingSenderId: "116509866658",
-appId: "1:116509866658:web:2ecaf377a9fa09daa4f5fb",
-measurementId: "G-RENGEVD3HT"
+  apiKey: "AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
+  authDomain: "ff-code-center.firebaseapp.com",
+  projectId: "ff-code-center",
+  storageBucket: "ff-code-center.firebasestorage.app",
+  messagingSenderId: "116509866658",
+  appId: "1:116509866658:web:2ecaf377a9fa09daa4f5fb",
+  measurementId: "G-RENGEVD3HT"
 };
 
-// INICIALIZAÇÃO ÚNICA
+const ADMIN_EMAIL = "hyankk31@gmail.com";
+const PIX_KEY = "contabox856@gmail.com";
+const DISCORD_LINK = "https://discord.gg/BYJx6FFEr";
+const PRODUCT_ID = "clover-duels";
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
-const email = document.getElementById("email");
-const password = document.getElementById("password");
-const status = document.getElementById("status");
+let currentUser = null;
+let currentProduct = null;
+let stopProducts = null;
+let stopMyOrders = null;
+let stopAllOrders = null;
 
-document.getElementById("register").onclick=async()=>{
-try{
-await createUserWithEmailAndPassword(auth,email.value,password.value);
-}catch(e){
-status.textContent="Erro: "+e.message;
-}
-};
+const $ = id => document.getElementById(id);
 
-document.getElementById("login").onclick=async()=>{
-try{
-await signInWithEmailAndPassword(auth,email.value,password.value);
-}catch(e){
-status.textContent="Erro: "+e.message;
+function showMessage(text) {
+  $("message").textContent = text;
+  $("message").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-};
 
-document.getElementById("google").onclick=async()=>{
-try{
-await signInWithPopup(auth,provider);
-}catch(e){
-status.textContent="Erro: "+e.code+" - "+e.message;
+function money(cents) {
+  return (cents / 100).toLocaleString("pt-BR", {
+    style:"currency", currency:"BRL"
+  });
 }
-};
 
-document.getElementById("logout").onclick=async()=>{
-try{
-await signOut(auth);
-}catch(e){
-status.textContent="Erro: "+e.message;
+function isAdmin() {
+  return currentUser?.email?.toLowerCase() === ADMIN_EMAIL;
 }
-};
 
-onAuthStateChanged(auth,user=>{
-if(user){
-status.textContent="Conectado: "+user.email;
-document.getElementById("logout").style.display="inline-block";
-}else{
-status.textContent="Você não está conectado.";
-document.getElementById("logout").style.display="none";
-}
+$("loginBtn").addEventListener("click", async () => {
+  try {
+    await signInWithRedirect(auth, provider);
+  } catch (error) {
+    showMessage("Erro ao entrar: " + error.message);
+  }
 });
 
-console.log("QUICK DEATH conectado ao Firebase!",db);
-</script>
+$("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+});
 
+try {
+  await getRedirectResult(auth);
+} catch (error) {
+  showMessage("Erro no login Google: " + error.message);
+}
+
+async function ensureInitialProduct() {
+  if (!isAdmin()) return;
+  const ref = doc(db, "products", PRODUCT_ID);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+    await setDoc(ref, {
+      name:"Clover Duels",
+      priceCents:20,
+      stock:1,
+      active:true
+    });
+  }
+}
+
+function renderProduct(product) {
+  currentProduct = product;
+  const available = product.active && product.stock > 0;
+
+  $("products").innerHTML = `
+    <div class="product">
+      <h3>${product.name}</h3>
+      <div class="price">${money(product.priceCents)}</div>
+      <p class="stock">Estoque: ${product.stock}</p>
+      <button id="buyBtn" ${available ? "" : "disabled"}>
+        ${available ? "Comprar agora" : "Indisponível"}
+      </button>
+    </div>
+  `;
+
+  $("buyBtn")?.addEventListener("click", createOrder);
+
+  if (isAdmin()) {
+    $("priceInput").value = (product.priceCents / 100).toFixed(2);
+    $("stockInput").value = product.stock;
+  }
+}
+
+function watchProducts() {
+  if (stopProducts) stopProducts();
+
+  stopProducts = onSnapshot(collection(db, "products"), snapshot => {
+    const productDoc = snapshot.docs.find(d => d.id === PRODUCT_ID);
+
+    if (!productDoc) {
+      $("products").innerHTML = "<p>Produto ainda não cadastrado.</p>";
+      return;
+    }
+
+    renderProduct(productDoc.data());
+  }, error => showMessage("Erro ao carregar produtos: " + error.message));
+}
+
+async function createOrder() {
+  if (!currentUser || !currentProduct) return;
+
+  if (!currentProduct.active || currentProduct.stock < 1) {
+    showMessage("Produto sem estoque no momento.");
+    return;
+  }
+
+  try {
+    const order = await addDoc(collection(db, "orders"), {
+      productId:PRODUCT_ID,
+      productName:currentProduct.name,
+      priceCents:currentProduct.priceCents,
+      userId:currentUser.uid,
+      userEmail:currentUser.email,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    showMessage("Pedido criado! Faça o PIX e abra um ticket no Discord.");
+    alert(
+      "PEDIDO CRIADO!\\n\\n" +
+      "Produto: " + currentProduct.name + "\\n" +
+      "Valor: " + money(currentProduct.priceCents) + "\\n\\n" +
+      "Chave PIX: " + PIX_KEY + "\\n\\n" +
+      "Depois do pagamento, abra um ticket no nosso Discord, envie o comprovante e aguarde a entrega.\\n\\n" +
+      "Número do pedido: " + order.id
+    );
+  } catch (error) {
+    showMessage("Não foi possível criar o pedido: " + error.message);
+  }
+}
+
+function watchMyOrders() {
+  if (stopMyOrders) stopMyOrders();
+
+  const q = query(
+    collection(db, "orders"),
+    where("userId", "==", currentUser.uid)
+  );
+
+  stopMyOrders = onSnapshot(q, snapshot => {
+    if (snapshot.empty) {
+      $("myOrders").textContent = "Você ainda não fez pedidos.";
+      return;
+    }
+
+    $("myOrders").innerHTML = snapshot.docs.map(d => {
+      const o = d.data();
+      return `
+        <div class="order">
+          <b>${o.productName}</b> — ${money(o.priceCents)}
+          <p class="status">Status: ${o.status}</p>
+          <small>Pedido: ${d.id}</small>
+        </div>
+      `;
+    }).join("");
+  }, error => showMessage("Erro nos pedidos: " + error.message));
+}
+
+$("saveProductBtn").addEventListener("click", async () => {
+  if (!isAdmin()) return;
+
+  const price = Number($("priceInput").value);
+  const stock = Number($("stockInput").value);
+
+  if (!Number.isFinite(price) || price <= 0 ||
+      !Number.isInteger(stock) || stock < 0) {
+    showMessage("Confira o preço e o estoque.");
+    return;
+  }
+
+  try {
+    await setDoc(doc(db, "products", PRODUCT_ID), {
+      name:"Clover Duels",
+      priceCents:Math.round(price * 100),
+      stock,
+      active:true
+    }, {merge:true});
+
+    showMessage("Produto atualizado!");
+  } catch (error) {
+    showMessage("Erro ao salvar: " + error.message);
+  }
+});
+
+function watchAllOrders() {
+  if (stopAllOrders) stopAllOrders();
+
+  const q = query(collection(db, "orders"), orderBy("createdAt", "desc"));
+
+  stopAllOrders = onSnapshot(q, snapshot => {
+    if (snapshot.empty) {
+      $("allOrders").textContent = "Nenhum pedido ainda.";
+      return;
+    }
+
+    $("allOrders").innerHTML = snapshot.docs.map(d => {
+      const o = d.data();
+      const pending = o.status === "pending";
+
+      return `
+        <div class="order">
+          <b>${o.productName}</b> — ${money(o.priceCents)}
+          <p>Cliente: ${o.userEmail}</p>
+          <p>Status: <span class="status">${o.status}</span></p>
+          <small>Pedido: ${d.id}</small><br>
+          ${pending ? `<button data-order="${d.id}">Confirmar pagamento e baixar estoque</button>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    document.querySelectorAll("[data-order]").forEach(button => {
+      button.addEventListener("click", () => confirmPayment(button.dataset.order));
+    });
+  }, error => showMessage("Erro ao carregar pedidos: " + error.message));
+}
+
+async function confirmPayment(orderId) {
+  if (!isAdmin()) return;
+
+  const confirmed = confirm(
+    "Você conferiu o comprovante e confirmou que o PIX caiu na sua conta?"
+  );
+  if (!confirmed) return;
+
+  try {
+    await runTransaction(db, async transaction => {
+      const orderRef = doc(db, "orders", orderId);
+      const orderSnap = await transaction.get(orderRef);
+
+      if (!orderSnap.exists()) throw new Error("Pedido não encontrado.");
+
+      const order = orderSnap.data();
+      if (order.status !== "pending") throw new Error("Pedido já processado.");
+
+      const productRef = doc(db, "products", order.productId);
+      const productSnap = await transaction.get(productRef);
+
+      if (!productSnap.exists()) throw new Error("Produto não encontrado.");
+
+      const product = productSnap.data();
+      if (product.stock < 1) throw new Error("Estoque insuficiente.");
+
+      transaction.update(productRef, {stock:product.stock - 1});
+      transaction.update(orderRef, {
+        status:"paid",
+        paidAt:serverTimestamp()
+      });
+    });
+
+    showMessage("Pagamento confirmado e estoque atualizado. Faça a entrega pelo ticket.");
+  } catch (error) {
+    showMessage("Não foi possível confirmar: " + error.message);
+  }
+}
+
+onAuthStateChanged(auth, async user => {
+  currentUser = user;
+
+  $("loginSection").classList.toggle("hidden", !!user);
+  $("storeSection").classList.toggle("hidden", !user);
+  $("logoutBtn").classList.toggle("hidden", !user);
+  $("adminSection").classList.toggle("hidden", !isAdmin());
+  $("userEmail").textContent = user ? user.email : "";
+
+  if (!user) {
+    if (stopProducts) stopProducts();
+    if (stopMyOrders) stopMyOrders();
+    if (stopAllOrders) stopAllOrders();
+    return;
+  }
+
+  try {
+    await ensureInitialProduct();
+    watchProducts();
+    watchMyOrders();
+
+    if (isAdmin()) watchAllOrders();
+  } catch (error) {
+    showMessage("Erro ao iniciar a loja: " + error.message);
+  }
+});
+</script>
 </body>
 </html>
