@@ -1,31 +1,320 @@
 
-rules_version = '2';
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUICK DEATH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{background:#151515;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1{color:#00e58a;margin:0}
+main{max-width:1000px;margin:auto;padding:18px}
+section{background:#151515;padding:18px;border-radius:12px;margin:15px 0}
+input,textarea{width:100%;padding:13px;margin:7px 0;background:#222;color:white;border:1px solid #444;border-radius:8px}
+button{padding:12px 16px;margin:5px 2px;border:0;border-radius:8px;background:#00df87;color:#06150d;font-weight:bold;cursor:pointer}
+.blue{background:#5865f2;color:white}
+.gray{background:#444;color:white}
+.hidden{display:none!important}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.product{background:#222;padding:16px;border-radius:10px}
+.product h3{color:#00e58a}
+#message{padding:10px;color:#00e58a}
+#payment{display:none;position:fixed;inset:0;background:#000d;z-index:99;align-items:center;justify-content:center;padding:15px}
+.modal{background:#171717;padding:22px;border-radius:14px;width:100%;max-width:420px;text-align:center}
+.modal h2{color:#00e58a}
+.price{font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
 
-service cloud.firestore {
-  match /databases/{database}/documents {
+<header>
+<h1>QUICK DEATH</h1>
+<div>
+<button id="loginButton" onclick="toggleLogin()">ENTRAR</button>
+<button id="logoutButton" class="hidden" onclick="logout()">SAIR</button>
+</div>
+</header>
 
-    function loggedIn() {
-      return request.auth != null;
-    }
+<main>
+<div id="message"></div>
 
-    function admin() {
-      return loggedIn()
-        && request.auth.token.email == "hyankk31@gmail.com";
-    }
+<section id="loginArea" class="hidden">
+<h2>Minha conta</h2>
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="password" type="password" placeholder="Sua senha">
+<button onclick="register()">CRIAR CONTA</button>
+<button onclick="login()">ENTRAR</button>
+<button class="blue" onclick="googleLogin()">ENTRAR COM GOOGLE</button>
+</section>
 
-    match /products/{productId} {
-      allow read: if true;
-      allow create, update, delete: if admin();
-    }
+<section>
+<h2>LOJA</h2>
+<p>Escolha seu produto e clique em comprar.</p>
+<div id="products" class="products">Carregando produtos...</div>
+</section>
 
-    match /orders/{orderId} {
-      allow create: if loggedIn()
-        && request.resource.data.userId == request.auth.uid;
+<section id="adminArea" class="hidden">
+<h2>PAINEL ADMINISTRATIVO</h2>
+<h3>Adicionar produto</h3>
+<input id="newName" placeholder="Nome do produto">
+<textarea id="newDescription" placeholder="Descrição"></textarea>
+<input id="newPrice" type="number" min="0.01" step="0.01" placeholder="Preço em reais">
+<button onclick="addProduct()">PUBLICAR PRODUTO</button>
+<h3>Pedidos</h3>
+<div id="orders">Carregando...</div>
+</section>
+</main>
 
-      allow read: if admin()
-        || (loggedIn() && resource.data.userId == request.auth.uid);
+<div id="payment">
+<div class="modal">
+<h2>SEU PEDIDO FOI REGISTRADO!</h2>
+<p id="purchaseInfo"></p>
+<p>Copie nossa chave PIX, envie o PIX necessário e crie um ticket no nosso servidor do Discord enviando o comprovante. Assim seu item será entregue após a confirmação do pagamento!</p>
 
-      allow update, delete: if admin();
-    }
+<h3>CHAVE PIX</h3>
+<p><strong id="pixKey">contabox856@gmail.com</strong></p>
+<button onclick="copyText('contabox856@gmail.com')">COPIAR PIX</button>
+
+<h3>DISCORD</h3>
+<button class="blue" onclick="copyText('https://discord.gg/y9aY2ZUfw')">COPIAR DISCORD</button>
+<button class="blue" onclick="window.open('https://discord.gg/y9aY2ZUfw','_blank')">ENTRAR NO SERVIDOR</button>
+<button class="gray" onclick="closePayment()">FECHAR</button>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
+  authDomain: "ff-code-center.firebaseapp.com",
+  projectId: "ff-code-center"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+const ADMIN_EMAIL = "hyankk31@gmail.com";
+let usuario = null;
+
+function aviso(texto){
+  document.getElementById("message").textContent = texto;
+}
+
+function toggleLogin(){
+  document.getElementById("loginArea").classList.toggle("hidden");
+}
+
+async function register(){
+  const e = document.getElementById("email").value.trim();
+  const p = document.getElementById("password").value;
+
+  if(!e || !p) return aviso("Preencha e-mail e senha.");
+  if(p.length < 6) return aviso("A senha precisa ter pelo menos 6 caracteres.");
+
+  try{
+    await auth.createUserWithEmailAndPassword(e,p);
+    aviso("Conta criada com sucesso!");
+  }catch(err){
+    aviso("Erro: " + err.message);
   }
 }
+
+async function login(){
+  const e = document.getElementById("email").value.trim();
+  const p = document.getElementById("password").value;
+
+  try{
+    await auth.signInWithEmailAndPassword(e,p);
+  }catch(err){
+    aviso("Erro ao entrar: " + err.message);
+  }
+}
+
+async function googleLogin(){
+  try{
+    const provider = new firebase.auth.GoogleAuthProvider();
+    await auth.signInWithPopup(provider);
+  }catch(err){
+    aviso("Erro no Google: " + err.message);
+  }
+}
+
+async function logout(){
+  await auth.signOut();
+  aviso("Você saiu da conta.");
+}
+
+auth.onAuthStateChanged(async user=>{
+  usuario = user;
+
+  const conectado = !!user;
+  document.getElementById("loginButton").classList.toggle("hidden",conectado);
+  document.getElementById("logoutButton").classList.toggle("hidden",!conectado);
+  document.getElementById("loginArea").classList.add("hidden");
+
+  const admin = conectado && user.email.toLowerCase() === ADMIN_EMAIL;
+  document.getElementById("adminArea").classList.toggle("hidden",!admin);
+
+  aviso(conectado ? "Conectado: " + user.email : "Entre na sua conta para comprar.");
+
+  await carregarProdutos();
+
+  if(admin) await carregarPedidos();
+});
+
+async function carregarProdutos(){
+  const area = document.getElementById("products");
+  area.innerHTML = "Carregando produtos...";
+
+  try{
+    const dados = await db.collection("products").get();
+    area.innerHTML = "";
+
+    if(dados.empty){
+      area.textContent = "Nenhum produto publicado ainda.";
+      return;
+    }
+
+    dados.forEach(doc=>{
+      const p = doc.data();
+      const card = document.createElement("div");
+      card.className = "product";
+
+      const nome = document.createElement("h3");
+      nome.textContent = p.name || "Produto";
+
+      const descricao = document.createElement("p");
+      descricao.textContent = p.description || "";
+
+      const preco = document.createElement("p");
+      preco.className = "price";
+      preco.textContent = "R$ " + Number(p.price).toFixed(2).replace(".",",");
+
+      const comprar = document.createElement("button");
+      comprar.textContent = "COMPRAR";
+      comprar.onclick = ()=>comprarProduto(doc.id,p);
+
+      card.append(nome,descricao,preco,comprar);
+      area.appendChild(card);
+    });
+  }catch(err){
+    area.textContent = "Erro ao carregar: " + err.message;
+  }
+}
+
+async function addProduct(){
+  if(!usuario || usuario.email.toLowerCase() !== ADMIN_EMAIL){
+    return aviso("Acesso não autorizado.");
+  }
+
+  const name = document.getElementById("newName").value.trim();
+  const description = document.getElementById("newDescription").value.trim();
+  const price = Number(document.getElementById("newPrice").value);
+
+  if(!name || !Number.isFinite(price) || price <= 0){
+    return aviso("Preencha o nome e um preço válido.");
+  }
+
+  try{
+    await db.collection("products").add({
+      name,
+      description,
+      price,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById("newName").value = "";
+    document.getElementById("newDescription").value = "";
+    document.getElementById("newPrice").value = "";
+
+    aviso("Produto publicado!");
+    await carregarProdutos();
+  }catch(err){
+    aviso("Erro ao publicar: " + err.message);
+  }
+}
+
+async function comprarProduto(id,p){
+  if(!usuario){
+    document.getElementById("loginArea").classList.remove("hidden");
+    return aviso("Entre na sua conta antes de comprar.");
+  }
+
+  try{
+    await db.collection("orders").add({
+      userId: usuario.uid,
+      email: usuario.email,
+      productId: id,
+      productName: p.name || "Produto",
+      price: Number(p.price),
+      status: "Aguardando pagamento",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById("purchaseInfo").textContent =
+      "Produto: " + p.name + " | Valor: R$ " + Number(p.price).toFixed(2).replace(".",",");
+
+    document.getElementById("payment").style.display = "flex";
+    aviso("Pedido registrado!");
+  }catch(err){
+    aviso("Erro ao registrar pedido: " + err.message);
+  }
+}
+
+async function carregarPedidos(){
+  const area = document.getElementById("orders");
+
+  if(!usuario || usuario.email.toLowerCase() !== ADMIN_EMAIL) return;
+
+  area.textContent = "Carregando pedidos...";
+
+  try{
+    const dados = await db.collection("orders").get();
+    area.innerHTML = "";
+
+    if(dados.empty){
+      area.textContent = "Nenhum pedido recebido.";
+      return;
+    }
+
+    dados.forEach(doc=>{
+      const p = doc.data();
+      const item = document.createElement("section");
+      const info = document.createElement("p");
+
+      info.textContent =
+        (p.productName || "Produto") +
+        " | R$ " + Number(p.price).toFixed(2) +
+        " | " + (p.email || "") +
+        " | " + (p.status || "");
+
+      item.appendChild(info);
+      area.appendChild(item);
+    });
+  }catch(err){
+    area.textContent = "Erro: " + err.message;
+  }
+}
+
+function closePayment(){
+  document.getElementById("payment").style.display = "none";
+}
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    aviso("Copiado com sucesso!");
+  }catch(err){
+    aviso("Não foi possível copiar. Selecione o texto e copie manualmente.");
+  }
+}
+</script>
+</body>
+</html>
