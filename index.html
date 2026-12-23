@@ -7,24 +7,28 @@
 <title>QUICK DEATH</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
-header{background:#151515;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-h1{color:#00e58a;margin:0}
-main{max-width:1000px;margin:auto;padding:18px}
-section{background:#151515;padding:18px;border-radius:12px;margin:15px 0}
-input,textarea{width:100%;padding:13px;margin:7px 0;background:#222;color:white;border:1px solid #444;border-radius:8px}
-button{padding:12px 16px;margin:5px 2px;border:0;border-radius:8px;background:#00df87;color:#06150d;font-weight:bold;cursor:pointer}
+body{margin:0;background:#090b09;color:white;font-family:Arial,sans-serif}
+header{background:#151a17;padding:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1,h2,h3{color:#00e58a}
+main{max-width:1100px;margin:auto;padding:16px}
+section,.panel{background:#151a17;padding:17px;border-radius:12px;margin:14px 0}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;background:#222;color:white;border:1px solid #444;border-radius:8px}
+textarea{min-height:75px}
+button{padding:12px 14px;margin:4px 2px;border:0;border-radius:8px;background:#00df87;color:#06150d;font-weight:bold;cursor:pointer}
 .blue{background:#5865f2;color:white}
 .gray{background:#444;color:white}
+.red{background:#d94343;color:white}
 .hidden{display:none!important}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.product{background:#222;padding:16px;border-radius:10px}
-.product h3{color:#00e58a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:#222922;padding:15px;border-radius:10px}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+.price,.stat{font-size:21px;font-weight:bold;color:#00e58a}
+.muted{color:#aaa;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px}
 #message{padding:10px;color:#00e58a}
-#payment{display:none;position:fixed;inset:0;background:#000d;z-index:99;align-items:center;justify-content:center;padding:15px}
-.modal{background:#171717;padding:22px;border-radius:14px;width:100%;max-width:420px;text-align:center}
-.modal h2{color:#00e58a}
-.price{font-size:20px;font-weight:bold}
+#payment{display:none;position:fixed;inset:0;background:#000d;z-index:99;align-items:center;justify-content:center;padding:12px}
+.modal{background:#171d19;padding:22px;border-radius:14px;width:100%;max-width:420px;text-align:center}
+.tablewrap{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -33,7 +37,7 @@ button{padding:12px 16px;margin:5px 2px;border:0;border-radius:8px;background:#0
 <h1>QUICK DEATH</h1>
 <div>
 <button id="loginButton" onclick="toggleLogin()">ENTRAR</button>
-<button id="logoutButton" class="hidden" onclick="logout()">SAIR</button>
+<button id="logoutButton" class="hidden gray" onclick="logout()">SAIR</button>
 </div>
 </header>
 
@@ -51,19 +55,72 @@ button{padding:12px 16px;margin:5px 2px;border:0;border-radius:8px;background:#0
 
 <section>
 <h2>LOJA</h2>
-<p>Escolha seu produto e clique em comprar.</p>
-<div id="products" class="products">Carregando produtos...</div>
+<input id="productSearch" placeholder="Pesquisar produto..." oninput="renderProducts()">
+<div id="products" class="grid">Carregando...</div>
 </section>
 
 <section id="adminArea" class="hidden">
 <h2>PAINEL ADMINISTRATIVO</h2>
-<h3>Adicionar produto</h3>
+<p id="adminWelcome" class="muted"></p>
+
+<div class="grid">
+<div class="card">Produtos ativos<div id="statProducts" class="stat">0</div></div>
+<div class="card">Pedidos<div id="statOrders" class="stat">0</div></div>
+<div class="card">Pedidos pagos<div id="statPaid" class="stat">0</div></div>
+<div class="card">Total confirmado<div id="statRevenue" class="stat">R$ 0,00</div></div>
+</div>
+
+<div class="tabs">
+<button onclick="showTab('productsTab')">PRODUTOS</button>
+<button onclick="showTab('ordersTab')">PEDIDOS</button>
+<button onclick="showTab('pricesTab')">PREÇOS</button>
+<button id="adminsButton" class="hidden" onclick="showTab('adminsTab')">ADMINISTRADORES</button>
+</div>
+
+<div id="productsTab" class="panel">
+<h3>Cadastrar ou editar produto</h3>
+<input id="editId" type="hidden">
 <input id="newName" placeholder="Nome do produto">
 <textarea id="newDescription" placeholder="Descrição"></textarea>
 <input id="newPrice" type="number" min="0.01" step="0.01" placeholder="Preço em reais">
-<button onclick="addProduct()">PUBLICAR PRODUTO</button>
-<h3>Pedidos</h3>
-<div id="orders">Carregando...</div>
+<input id="newCategory" placeholder="Categoria">
+<input id="newImage" placeholder="Link da imagem (opcional)">
+<select id="newActive">
+<option value="true">Produto ativo</option>
+<option value="false">Produto oculto</option>
+</select>
+<button onclick="saveProduct()">SALVAR PRODUTO</button>
+<button class="gray" onclick="clearForm()">LIMPAR</button>
+<h3>Produtos cadastrados</h3>
+<div id="adminProducts" class="grid"></div>
+</div>
+
+<div id="ordersTab" class="panel hidden">
+<h3>Gerenciar pedidos</h3>
+<input id="orderSearch" placeholder="Pesquisar cliente ou produto..." oninput="renderOrders()">
+<div id="ordersList"></div>
+</div>
+
+<div id="pricesTab" class="panel hidden">
+<h3>Alterar preços de todos os produtos</h3>
+<input id="bulkAmount" type="number" min="0.01" step="0.01" placeholder="Valor ou porcentagem">
+<select id="bulkType">
+<option value="fixed">Valor em reais</option>
+<option value="percent">Porcentagem</option>
+</select>
+<button onclick="bulkPrice(1)">AUMENTAR TODOS</button>
+<button class="red" onclick="bulkPrice(-1)">DIMINUIR TODOS</button>
+</div>
+
+<div id="adminsTab" class="panel hidden">
+<h3>GERENCIAR ADMINISTRADORES</h3>
+<p>Adicione pessoas que já possuem uma conta no site.</p>
+<input id="adminName" placeholder="Nome da pessoa">
+<input id="adminEmail" type="email" placeholder="E-mail da conta">
+<button onclick="addAdmin()">ADICIONAR ADMINISTRADOR</button>
+<h3>Administradores cadastrados</h3>
+<div id="adminList"></div>
+</div>
 </section>
 </main>
 
@@ -72,11 +129,9 @@ button{padding:12px 16px;margin:5px 2px;border:0;border-radius:8px;background:#0
 <h2>SEU PEDIDO FOI REGISTRADO!</h2>
 <p id="purchaseInfo"></p>
 <p>Copie nossa chave PIX, envie o PIX necessário e crie um ticket no nosso servidor do Discord enviando o comprovante. Assim seu item será entregue após a confirmação do pagamento!</p>
-
 <h3>CHAVE PIX</h3>
-<p><strong id="pixKey">contabox856@gmail.com</strong></p>
+<strong>contabox856@gmail.com</strong>
 <button onclick="copyText('contabox856@gmail.com')">COPIAR PIX</button>
-
 <h3>DISCORD</h3>
 <button class="blue" onclick="copyText('https://discord.gg/y9aY2ZUfw')">COPIAR DISCORD</button>
 <button class="blue" onclick="window.open('https://discord.gg/y9aY2ZUfw','_blank')">ENTRAR NO SERVIDOR</button>
@@ -89,231 +144,530 @@ button{padding:12px 16px;margin:5px 2px;border:0;border-radius:8px;background:#0
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
-  authDomain: "ff-code-center.firebaseapp.com",
-  projectId: "ff-code-center"
+const firebaseConfig={
+ apiKey:"AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
+ authDomain:"ff-code-center.firebaseapp.com",
+ projectId:"ff-code-center"
 };
 
 firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
 
-const auth = firebase.auth();
-const db = firebase.firestore();
+const OWNER="hyankk31@gmail.com";
+let user=null;
+let adminAccess=false;
+let productsData=[];
+let ordersData=[];
 
-const ADMIN_EMAIL = "hyankk31@gmail.com";
-let usuario = null;
+function isOwner(){
+ return !!user && user.email.toLowerCase()===OWNER;
+}
 
-function aviso(texto){
-  document.getElementById("message").textContent = texto;
+function isAdmin(){
+ return !!user && adminAccess;
+}
+
+function notice(t){
+ document.getElementById("message").textContent=t;
+}
+
+function money(v){
+ return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 }
 
 function toggleLogin(){
-  document.getElementById("loginArea").classList.toggle("hidden");
+ document.getElementById("loginArea").classList.toggle("hidden");
 }
 
 async function register(){
-  const e = document.getElementById("email").value.trim();
-  const p = document.getElementById("password").value;
-
-  if(!e || !p) return aviso("Preencha e-mail e senha.");
-  if(p.length < 6) return aviso("A senha precisa ter pelo menos 6 caracteres.");
-
-  try{
-    await auth.createUserWithEmailAndPassword(e,p);
-    aviso("Conta criada com sucesso!");
-  }catch(err){
-    aviso("Erro: " + err.message);
-  }
+ const e=document.getElementById("email").value.trim();
+ const p=document.getElementById("password").value;
+ if(!e||p.length<6)return notice("Informe e-mail e senha com pelo menos 6 caracteres.");
+ try{
+  await auth.createUserWithEmailAndPassword(e,p);
+  notice("Conta criada!");
+ }catch(err){notice(err.message);}
 }
 
 async function login(){
-  const e = document.getElementById("email").value.trim();
-  const p = document.getElementById("password").value;
-
-  try{
-    await auth.signInWithEmailAndPassword(e,p);
-  }catch(err){
-    aviso("Erro ao entrar: " + err.message);
-  }
+ try{
+  await auth.signInWithEmailAndPassword(
+   document.getElementById("email").value.trim(),
+   document.getElementById("password").value
+  );
+ }catch(err){notice(err.message);}
 }
 
 async function googleLogin(){
-  try{
-    const provider = new firebase.auth.GoogleAuthProvider();
-    await auth.signInWithPopup(provider);
-  }catch(err){
-    aviso("Erro no Google: " + err.message);
-  }
+ try{
+  await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+ }catch(err){notice(err.message);}
 }
 
 async function logout(){
-  await auth.signOut();
-  aviso("Você saiu da conta.");
+ await auth.signOut();
 }
 
-auth.onAuthStateChanged(async user=>{
-  usuario = user;
+async function checkAdmin(){
+ if(!user)return false;
+ if(isOwner())return true;
 
-  const conectado = !!user;
-  document.getElementById("loginButton").classList.toggle("hidden",conectado);
-  document.getElementById("logoutButton").classList.toggle("hidden",!conectado);
-  document.getElementById("loginArea").classList.add("hidden");
+ const doc=await db.collection("admins").doc(user.email.toLowerCase()).get();
+ return doc.exists;
+}
 
-  const admin = conectado && user.email.toLowerCase() === ADMIN_EMAIL;
-  document.getElementById("adminArea").classList.toggle("hidden",!admin);
+auth.onAuthStateChanged(async u=>{
+ user=u;
+ adminAccess=false;
 
-  aviso(conectado ? "Conectado: " + user.email : "Entre na sua conta para comprar.");
+ document.getElementById("loginButton").classList.toggle("hidden",!!u);
+ document.getElementById("logoutButton").classList.toggle("hidden",!u);
+ document.getElementById("loginArea").classList.add("hidden");
 
-  await carregarProdutos();
+ try{
+  adminAccess=await checkAdmin();
+ }catch(err){
+  notice("Não foi possível verificar o acesso administrativo: "+err.message);
+ }
 
-  if(admin) await carregarPedidos();
+ document.getElementById("adminArea").classList.toggle("hidden",!adminAccess);
+ document.getElementById("adminsButton").classList.toggle("hidden",!isOwner());
+
+ if(adminAccess){
+  document.getElementById("adminWelcome").textContent=
+   isOwner()?"Administrador principal":"Administrador";
+ }
+
+ notice(u?"Conectado: "+u.email:"Entre na sua conta para comprar.");
+
+ await loadProducts();
+
+ if(adminAccess){
+  await loadOrders();
+  if(isOwner())await loadAdmins();
+ }
 });
 
-async function carregarProdutos(){
-  const area = document.getElementById("products");
-  area.innerHTML = "Carregando produtos...";
-
-  try{
-    const dados = await db.collection("products").get();
-    area.innerHTML = "";
-
-    if(dados.empty){
-      area.textContent = "Nenhum produto publicado ainda.";
-      return;
-    }
-
-    dados.forEach(doc=>{
-      const p = doc.data();
-      const card = document.createElement("div");
-      card.className = "product";
-
-      const nome = document.createElement("h3");
-      nome.textContent = p.name || "Produto";
-
-      const descricao = document.createElement("p");
-      descricao.textContent = p.description || "";
-
-      const preco = document.createElement("p");
-      preco.className = "price";
-      preco.textContent = "R$ " + Number(p.price).toFixed(2).replace(".",",");
-
-      const comprar = document.createElement("button");
-      comprar.textContent = "COMPRAR";
-      comprar.onclick = ()=>comprarProduto(doc.id,p);
-
-      card.append(nome,descricao,preco,comprar);
-      area.appendChild(card);
-    });
-  }catch(err){
-    area.textContent = "Erro ao carregar: " + err.message;
-  }
+function showTab(id){
+ ["productsTab","ordersTab","pricesTab","adminsTab"].forEach(x=>{
+  document.getElementById(x).classList.toggle("hidden",x!==id);
+ });
 }
 
-async function addProduct(){
-  if(!usuario || usuario.email.toLowerCase() !== ADMIN_EMAIL){
-    return aviso("Acesso não autorizado.");
-  }
-
-  const name = document.getElementById("newName").value.trim();
-  const description = document.getElementById("newDescription").value.trim();
-  const price = Number(document.getElementById("newPrice").value);
-
-  if(!name || !Number.isFinite(price) || price <= 0){
-    return aviso("Preencha o nome e um preço válido.");
-  }
-
-  try{
-    await db.collection("products").add({
-      name,
-      description,
-      price,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-
-    document.getElementById("newName").value = "";
-    document.getElementById("newDescription").value = "";
-    document.getElementById("newPrice").value = "";
-
-    aviso("Produto publicado!");
-    await carregarProdutos();
-  }catch(err){
-    aviso("Erro ao publicar: " + err.message);
-  }
+async function loadProducts(){
+ try{
+  const snap=await db.collection("products").get();
+  productsData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderProducts();
+  if(adminAccess)renderAdminProducts();
+  updateStats();
+ }catch(err){
+  document.getElementById("products").textContent="Erro: "+err.message;
+ }
 }
 
-async function comprarProduto(id,p){
-  if(!usuario){
-    document.getElementById("loginArea").classList.remove("hidden");
-    return aviso("Entre na sua conta antes de comprar.");
+function renderProducts(){
+ const area=document.getElementById("products");
+ const search=document.getElementById("productSearch").value.toLowerCase();
+ area.innerHTML="";
+
+ const list=productsData.filter(p=>
+  p.active!==false &&
+  ((p.name||"").toLowerCase().includes(search)||
+   (p.description||"").toLowerCase().includes(search)||
+   (p.category||"").toLowerCase().includes(search))
+ );
+
+ if(!list.length){
+  area.textContent="Nenhum produto encontrado.";
+  return;
+ }
+
+ list.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  if(p.image){
+   const img=document.createElement("img");
+   img.src=p.image;
+   img.alt=p.name||"Produto";
+   img.onerror=()=>img.remove();
+   card.appendChild(img);
   }
 
-  try{
-    await db.collection("orders").add({
-      userId: usuario.uid,
-      email: usuario.email,
-      productId: id,
-      productName: p.name || "Produto",
-      price: Number(p.price),
-      status: "Aguardando pagamento",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+  const h=document.createElement("h3");
+  h.textContent=p.name||"Produto";
 
-    document.getElementById("purchaseInfo").textContent =
-      "Produto: " + p.name + " | Valor: R$ " + Number(p.price).toFixed(2).replace(".",",");
+  const desc=document.createElement("p");
+  desc.textContent=p.description||"";
 
-    document.getElementById("payment").style.display = "flex";
-    aviso("Pedido registrado!");
-  }catch(err){
-    aviso("Erro ao registrar pedido: " + err.message);
-  }
+  const price=document.createElement("p");
+  price.className="price";
+  price.textContent=money(p.price);
+
+  const buy=document.createElement("button");
+  buy.textContent="COMPRAR";
+  buy.onclick=()=>buyProduct(p);
+
+  card.append(h,desc,price,buy);
+  area.appendChild(card);
+ });
 }
 
-async function carregarPedidos(){
-  const area = document.getElementById("orders");
+function renderAdminProducts(){
+ if(!isAdmin())return;
 
-  if(!usuario || usuario.email.toLowerCase() !== ADMIN_EMAIL) return;
+ const area=document.getElementById("adminProducts");
+ area.innerHTML="";
 
-  area.textContent = "Carregando pedidos...";
+ productsData.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="card";
 
-  try{
-    const dados = await db.collection("orders").get();
-    area.innerHTML = "";
+  const title=document.createElement("h3");
+  title.textContent=p.name||"Produto";
 
-    if(dados.empty){
-      area.textContent = "Nenhum pedido recebido.";
-      return;
-    }
+  const price=document.createElement("p");
+  price.textContent=money(p.price);
 
-    dados.forEach(doc=>{
-      const p = doc.data();
-      const item = document.createElement("section");
-      const info = document.createElement("p");
+  const status=document.createElement("p");
+  status.textContent=p.active===false?"Oculto":"Ativo";
 
-      info.textContent =
-        (p.productName || "Produto") +
-        " | R$ " + Number(p.price).toFixed(2) +
-        " | " + (p.email || "") +
-        " | " + (p.status || "");
+  const edit=document.createElement("button");
+  edit.textContent="EDITAR";
+  edit.onclick=()=>editProduct(p);
 
-      item.appendChild(info);
-      area.appendChild(item);
-    });
-  }catch(err){
-    area.textContent = "Erro: " + err.message;
+  const toggle=document.createElement("button");
+  toggle.className="gray";
+  toggle.textContent=p.active===false?"ATIVAR":"OCULTAR";
+  toggle.onclick=()=>toggleProduct(p);
+
+  const del=document.createElement("button");
+  del.className="red";
+  del.textContent="EXCLUIR";
+  del.onclick=()=>deleteProduct(p);
+
+  card.append(title,price,status,edit,toggle,del);
+  area.appendChild(card);
+ });
+}
+
+function clearForm(){
+ ["editId","newName","newDescription","newPrice","newCategory","newImage"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+ document.getElementById("newActive").value="true";
+}
+
+function editProduct(p){
+ document.getElementById("editId").value=p.id;
+ document.getElementById("newName").value=p.name||"";
+ document.getElementById("newDescription").value=p.description||"";
+ document.getElementById("newPrice").value=p.price||"";
+ document.getElementById("newCategory").value=p.category||"";
+ document.getElementById("newImage").value=p.image||"";
+ document.getElementById("newActive").value=String(p.active!==false);
+ showTab("productsTab");
+}
+
+async function saveProduct(){
+ if(!isAdmin())return notice("Acesso negado.");
+
+ const id=document.getElementById("editId").value;
+ const name=document.getElementById("newName").value.trim();
+ const description=document.getElementById("newDescription").value.trim();
+ const price=Number(document.getElementById("newPrice").value);
+ const category=document.getElementById("newCategory").value.trim();
+ const image=document.getElementById("newImage").value.trim();
+ const active=document.getElementById("newActive").value==="true";
+
+ if(!name||!Number.isFinite(price)||price<=0){
+  return notice("Informe nome e preço válido.");
+ }
+
+ if(image&&!/^https?:\/\//i.test(image)){
+  return notice("O link da imagem precisa começar com http:// ou https://");
+ }
+
+ try{
+  const data={name,description,price,category,image,active};
+
+  if(id){
+   await db.collection("products").doc(id).update(data);
+  }else{
+   await db.collection("products").add({
+    ...data,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
   }
+
+  clearForm();
+  notice("Produto salvo!");
+  await loadProducts();
+ }catch(err){notice(err.message);}
+}
+
+async function toggleProduct(p){
+ if(!isAdmin())return;
+ try{
+  await db.collection("products").doc(p.id).update({
+   active:p.active===false
+  });
+  await loadProducts();
+  notice("Produto atualizado!");
+ }catch(err){notice(err.message);}
+}
+
+async function deleteProduct(p){
+ if(!isAdmin()||!confirm("Excluir "+p.name+"?"))return;
+ try{
+  await db.collection("products").doc(p.id).delete();
+  notice("Produto excluído.");
+  await loadProducts();
+ }catch(err){notice(err.message);}
+}
+
+async function bulkPrice(direction){
+ if(!isAdmin())return;
+
+ const amount=Number(document.getElementById("bulkAmount").value);
+ const type=document.getElementById("bulkType").value;
+
+ if(!Number.isFinite(amount)||amount<=0){
+  return notice("Informe um valor válido.");
+ }
+
+ if(!confirm("Alterar os preços de todos os produtos?"))return;
+
+ try{
+  for(let i=0;i<productsData.length;i+=400){
+   const batch=db.batch();
+
+   productsData.slice(i,i+400).forEach(p=>{
+    let next=Number(p.price||0);
+    next=type==="percent"
+     ?next*(1+direction*amount/100)
+     :next+direction*amount;
+
+    next=Math.max(0.01,Math.round(next*100)/100);
+
+    batch.update(db.collection("products").doc(p.id),{price:next});
+   });
+
+   await batch.commit();
+  }
+
+  notice("Preços atualizados!");
+  await loadProducts();
+ }catch(err){notice(err.message);}
+}
+
+async function buyProduct(p){
+ if(!user){
+  document.getElementById("loginArea").classList.remove("hidden");
+  return notice("Entre na sua conta antes de comprar.");
+ }
+
+ try{
+  await db.collection("orders").add({
+   userId:user.uid,
+   email:user.email,
+   productId:p.id,
+   productName:p.name||"Produto",
+   price:Number(p.price),
+   status:"Aguardando pagamento",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  document.getElementById("purchaseInfo").textContent=
+   "Produto: "+p.name+" | Valor: "+money(p.price);
+
+  document.getElementById("payment").style.display="flex";
+  notice("Pedido registrado!");
+
+  if(adminAccess)await loadOrders();
+ }catch(err){notice("Erro ao registrar pedido: "+err.message);}
+}
+
+async function loadOrders(){
+ if(!isAdmin())return;
+
+ try{
+  const snap=await db.collection("orders").get();
+  ordersData=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderOrders();
+  updateStats();
+ }catch(err){notice("Erro nos pedidos: "+err.message);}
+}
+
+function renderOrders(){
+ if(!isAdmin())return;
+
+ const area=document.getElementById("ordersList");
+ const search=(document.getElementById("orderSearch").value||"").toLowerCase();
+ area.innerHTML="";
+
+ const list=ordersData.filter(o=>
+  (o.email||"").toLowerCase().includes(search)||
+  (o.productName||"").toLowerCase().includes(search)
+ );
+
+ if(!list.length){
+  area.textContent="Nenhum pedido encontrado.";
+  return;
+ }
+
+ list.forEach(o=>{
+  const card=document.createElement("div");
+  card.className="card";
+
+  const info=document.createElement("p");
+  info.textContent=
+   (o.productName||"Produto")+" | "+money(o.price)+
+   " | "+(o.email||"")+" | "+(o.status||"");
+
+  const select=document.createElement("select");
+
+  ["Aguardando pagamento","Pagamento confirmado","Em andamento","Entregue","Cancelado"].forEach(s=>{
+   const op=document.createElement("option");
+   op.value=s;
+   op.textContent=s;
+   select.appendChild(op);
+  });
+
+  select.value=o.status||"Aguardando pagamento";
+
+  const save=document.createElement("button");
+  save.textContent="ATUALIZAR PEDIDO";
+  save.onclick=()=>updateOrder(o.id,select.value);
+
+  const del=document.createElement("button");
+  del.className="red";
+  del.textContent="EXCLUIR PEDIDO";
+  del.onclick=()=>deleteOrder(o);
+
+  card.append(info,select,save,del);
+  area.appendChild(card);
+ });
+}
+
+async function updateOrder(id,status){
+ if(!isAdmin())return;
+ try{
+  await db.collection("orders").doc(id).update({status});
+  notice("Pedido atualizado.");
+  await loadOrders();
+ }catch(err){notice(err.message);}
+}
+
+async function deleteOrder(o){
+ if(!isAdmin()||!confirm("Excluir este pedido?"))return;
+ try{
+  await db.collection("orders").doc(o.id).delete();
+  notice("Pedido excluído.");
+  await loadOrders();
+ }catch(err){notice(err.message);}
+}
+
+async function addAdmin(){
+ if(!isOwner())return notice("Somente o administrador principal pode adicionar administradores.");
+
+ const name=document.getElementById("adminName").value.trim();
+ const email=document.getElementById("adminEmail").value.trim().toLowerCase();
+
+ if(!name||!email||!email.includes("@")){
+  return notice("Preencha nome e e-mail válido.");
+ }
+
+ if(email===OWNER)return notice("Essa pessoa já é o administrador principal.");
+
+ try{
+  await db.collection("admins").doc(email).set({
+   name,
+   email,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  document.getElementById("adminName").value="";
+  document.getElementById("adminEmail").value="";
+
+  notice("Administrador adicionado!");
+  await loadAdmins();
+ }catch(err){notice("Erro ao adicionar: "+err.message);}
+}
+
+async function loadAdmins(){
+ if(!isOwner())return;
+
+ const area=document.getElementById("adminList");
+ area.innerHTML="Carregando...";
+
+ try{
+  const snap=await db.collection("admins").get();
+  area.innerHTML="";
+
+  if(snap.empty){
+   area.textContent="Nenhum administrador adicional cadastrado.";
+   return;
+  }
+
+  snap.forEach(doc=>{
+   const a=doc.data();
+   const card=document.createElement("div");
+   card.className="card";
+
+   const info=document.createElement("p");
+   info.textContent=(a.name||"Administrador")+" — "+a.email;
+
+   const remove=document.createElement("button");
+   remove.className="red";
+   remove.textContent="REMOVER ACESSO";
+
+   remove.onclick=async()=>{
+    if(!confirm("Remover o acesso de "+a.name+"?"))return;
+    try{
+     await db.collection("admins").doc(doc.id).delete();
+     notice("Acesso removido.");
+     await loadAdmins();
+    }catch(err){notice(err.message);}
+   };
+
+   card.append(info,remove);
+   area.appendChild(card);
+  });
+ }catch(err){area.textContent="Erro: "+err.message;}
+}
+
+function updateStats(){
+ if(!isAdmin())return;
+
+ document.getElementById("statProducts").textContent=
+  productsData.filter(p=>p.active!==false).length;
+
+ document.getElementById("statOrders").textContent=ordersData.length;
+
+ const paid=ordersData.filter(o=>
+  ["Pagamento confirmado","Em andamento","Entregue"].includes(o.status)
+ );
+
+ document.getElementById("statPaid").textContent=paid.length;
+
+ const total=paid.reduce((sum,o)=>sum+Number(o.price||0),0);
+ document.getElementById("statRevenue").textContent=money(total);
 }
 
 function closePayment(){
-  document.getElementById("payment").style.display = "none";
+ document.getElementById("payment").style.display="none";
 }
 
-async function copyText(text){
-  try{
-    await navigator.clipboard.writeText(text);
-    aviso("Copiado com sucesso!");
-  }catch(err){
-    aviso("Não foi possível copiar. Selecione o texto e copie manualmente.");
-  }
+async function copyText(t){
+ try{
+  await navigator.clipboard.writeText(t);
+  notice("Copiado!");
+ }catch(err){
+  notice("Não foi possível copiar automaticamente. Copie manualmente.");
+ }
 }
 </script>
 </body>
