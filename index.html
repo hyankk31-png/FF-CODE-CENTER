@@ -392,5 +392,54 @@ onAuthStateChanged(auth, async user => {
   }
 });
 </script>
-</body>
+</body><style>
+#pixModal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:99999;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#pixModal .pix-box {
+  background:#171717;
+  color:white;
+  padding:25px;
+  border-radius:15px;
+  width:100%;
+  max-width:380px;
+  text-align:center;
+}
+#pixModal button {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.pix-copy {background:#00d084;color:#000}
+.pix-discord {background:#5865F2;color:white}
+.pix-close {background:#444;color:white}
+</style>
+
+<div id="pixModal">
+  <div class="pix-box">
+    <h2>SEU PEDIDO FOI REGISTRADO!</h2>
+    <p>Copie nossa chave PIX, envie o valor necessário e crie um ticket no nosso servidor do Discord enviando o comprovante. Assim seu item será entregue!</p>
+
+    <p><b>CHAVE PIX</b></p>
+    <p>contabox856@gmail.com</p>
+    <button class="pix-copy" onclick="navigator.clipboard.writeText('contabox856@gmail.com').then(()=>alert('Chave PIX copiada!'))">COPIAR CHAVE PIX</button>
+
+    <p><b>DISCORD</b></p>
+    <button class="pix-discord" onclick="navigator.clipboard.writeText('https://discord.gg/y9aY2ZUfw').then(()=>alert('Link copiado!'))">COPIAR LINK DO DISCORD</button>
+
+    <button class="pix-discord" onclick="window.open('https://discord.gg/y9aY2ZUfw','_blank')">ENTRAR NO DISCORD</button>
+    <button class="pix-close" onclick="document.getElementById('pixModal').style.display='none'">FECHAR</button>
+  </div>
+</div>
 </html>
