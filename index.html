@@ -3,423 +3,624 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QUICK DEATH</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b09;color:#fff;font-family:Arial,sans-serif}
-header{background:#151a17;padding:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-h1,h2,h3{color:#00e58a}
-main{max-width:1100px;margin:auto;padding:15px}
-section,.panel{background:#151a17;padding:17px;border-radius:12px;margin:14px 0}
-input,textarea,select{width:100%;padding:12px;margin:6px 0;background:#222;color:white;border:1px solid #444;border-radius:8px}
-textarea{min-height:75px}
-button{padding:11px 14px;margin:4px 2px;border:0;border-radius:8px;background:#00df87;color:#06150d;font-weight:bold;cursor:pointer}
-.blue{background:#5865f2;color:white}
-.gray{background:#444;color:white}
-.red{background:#d94343;color:white}
+body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
+header{background:#111522;padding:18px;text-align:center;border-bottom:1px solid #292e40}
+h1{color:#ff3434;margin:0}
+h2{color:#ff4545}
+main{max-width:1000px;margin:auto;padding:15px}
+.card{background:#141927;border:1px solid #292f42;border-radius:12px;padding:16px;margin:12px 0}
+input,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #343b50;background:#0d1220;color:white}
+button{background:#e52d38;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#293248}
+button:disabled{opacity:.5}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+nav button{width:auto;flex:1;min-width:90px;background:#20283a}
+nav button.active{background:#e52d38}
+.tab{display:none}
+.tab.active{display:block}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.card{background:#222922;padding:14px;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
-.tabs{display:flex;flex-wrap:wrap;gap:5px}
-.muted{color:#aaa;font-size:13px}
-.stat{font-size:22px;color:#00e58a;font-weight:bold}
-.price{font-size:21px;color:#00e58a;font-weight:bold}
-#message{padding:10px;color:#00e58a}
-.chatbox{height:300px;overflow:auto;background:#0c100d;padding:10px;border-radius:9px}
-.chatmsg{padding:9px;border-bottom:1px solid #333;overflow-wrap:anywhere}
-.chatmsg small{color:#aaa}
-.welcome{background:linear-gradient(135deg,#10291d,#151a17);border:1px solid #00df87}
-.modalbg{position:fixed;inset:0;background:#000d;z-index:99;display:none;align-items:center;justify-content:center;padding:12px}
-.modal{background:#171d19;padding:22px;border-radius:14px;width:100%;max-width:430px;text-align:center}
-.tablewrap{overflow-x:auto}
+.small{color:#aab2c5;font-size:13px}
+.item{padding:12px;border-bottom:1px solid #30374a}
+#loginScreen{max-width:420px;margin:45px auto;padding:18px}
 </style>
 </head>
+
 <body>
 
 <header>
 <h1>QUICK DEATH</h1>
-<div>
-<button id="loginButton" onclick="toggleLogin()">ENTRAR</button>
-<button id="logoutButton" class="hidden gray" onclick="logout()">SAIR</button>
-</div>
+<p class="small">Central da comunidade</p>
 </header>
 
-<main>
-<div id="message"></div>
+<!-- LOGIN OBRIGATÓRIO -->
+<section id="loginScreen">
+<div class="card">
+<h2>Entrar na conta</h2>
+<p class="small">Faça login para acessar o site.</p>
 
-<section class="welcome">
-<h2 id="welcomeTitle">BEM-VINDO AO QUICK DEATH!</h2>
-<p id="welcomeText">Aqui somos uma comunidade de pessoas que compartilham scripts legítimos, personalizações, mods permitidos e novidades sobre jogos. Você pode conversar, conhecer pessoas, divulgar seus projetos e vender produtos digitais permitidos. Seja muito bem-vindo! 🥰</p>
-</section>
-
-<section id="loginArea" class="hidden">
-<h2>Minha conta</h2>
 <input id="email" type="email" placeholder="Seu e-mail">
 <input id="password" type="password" placeholder="Sua senha">
-<button onclick="register()">CRIAR CONTA</button>
+
 <button onclick="login()">ENTRAR</button>
-<button class="blue" onclick="googleLogin()">ENTRAR COM GOOGLE</button>
-</section>
+<button class="secondary" onclick="register()">CRIAR CONTA</button>
+<button class="secondary" onclick="googleLogin()">ENTRAR COM GOOGLE</button>
 
-<section>
-<h2>LOJA</h2>
-<input id="productSearch" placeholder="Pesquisar produto..." oninput="renderProducts()">
-<div id="products" class="grid">Carregando...</div>
-</section>
-
-<section id="community">
-<h2>CHAT DA COMUNIDADE</h2>
-<p class="muted">Converse com outros membros. Respeite as regras da comunidade.</p>
-<div id="chatMessages" class="chatbox"></div>
-<textarea id="chatInput" maxlength="700" placeholder="Escreva sua mensagem..."></textarea>
-<button onclick="sendChat()">ENVIAR MENSAGEM</button>
-</section>
-
-<section id="tickets">
-<h2>SUPORTE E TICKETS</h2>
-<p>Abra um chamado para falar com a equipe. Não envie senhas, códigos de acesso ou dados bancários.</p>
-<input id="ticketTitle" maxlength="100" placeholder="Assunto do ticket">
-<textarea id="ticketText" maxlength="1500" placeholder="Explique como podemos ajudar"></textarea>
-<button onclick="createTicket()">ABRIR TICKET</button>
-<h3>Meus tickets</h3>
-<div id="myTickets"></div>
-<div id="ticketConversation" class="hidden">
-<h3 id="ticketConversationTitle">Conversa do ticket</h3>
-<div id="ticketReplies" class="chatbox"></div>
-<textarea id="ticketReply" maxlength="1500" placeholder="Escreva uma resposta"></textarea>
-<button onclick="sendTicketReply()">ENVIAR RESPOSTA</button>
-<button class="gray" onclick="closeTicketConversation()">FECHAR</button>
+<p id="loginMessage" class="small"></p>
 </div>
 </section>
 
-<section>
-<h2>ÁREA DE VENDEDORES</h2>
-<p>Quer divulgar seus produtos digitais permitidos na loja? Envie uma solicitação para a administração.</p>
-<textarea id="sellerDescription" maxlength="1000" placeholder="Conte o que deseja vender e informe seu contato público"></textarea>
-<button onclick="requestSeller()">SOLICITAR ACESSO DE VENDEDOR</button>
-<div id="sellerStatus" class="muted"></div>
-</section>
+<!-- SITE: SÓ APÓS LOGIN -->
+<main id="site" class="hidden">
 
-<section>
-<h2>AVISOS E NOVIDADES</h2>
+<div class="card">
+<p id="welcomeUser">Bem-vindo!</p>
+<button class="secondary" onclick="logout()">SAIR DA CONTA</button>
+</div>
+
+<nav id="mainNav">
+<button class="active" onclick="showTab('inicio',this)">Início</button>
+<button onclick="showTab('loja',this)">Loja</button>
+<button onclick="showTab('chat',this)">Chat</button>
+<button onclick="showTab('tickets',this)">Tickets</button>
+<button onclick="showTab('vendedor',this)">Vendedor</button>
+<button onclick="showTab('conta',this)">Minha conta</button>
+<button id="adminButton" class="hidden" onclick="showTab('admin',this)">Admin</button>
+</nav>
+
+<!-- INÍCIO -->
+<section id="inicio" class="tab active">
+<div class="card">
+<h2>Bem-vindo à QUICK DEATH!</h2>
+<p id="welcomeText">Entre na comunidade e confira nossos produtos e novidades.</p>
+</div>
+<div class="card">
+<h2>Avisos</h2>
 <div id="announcements">Carregando avisos...</div>
+</div>
 </section>
 
-<section id="adminArea" class="hidden">
-<h2>PAINEL ADMINISTRATIVO</h2>
-<p id="adminWelcome" class="muted"></p>
-<div class="grid">
-<div class="card">Produtos ativos<div id="statProducts" class="stat">0</div></div>
-<div class="card">Pedidos<div id="statOrders" class="stat">0</div></div>
-<div class="card">Tickets<div id="statTickets" class="stat">0</div></div>
-<div class="card">Membros no chat<div id="statMessages" class="stat">0</div></div>
-<div class="card">Total confirmado<div id="statRevenue" class="stat">R$ 0,00</div></div>
+<!-- LOJA -->
+<section id="loja" class="tab">
+<div class="card">
+<h2>Loja</h2>
+<input id="productSearch" placeholder="Pesquisar produto..." oninput="renderProducts()">
+<div id="products">Carregando produtos...</div>
+</div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="tab">
+<div class="card">
+<h2>Chat da comunidade</h2>
+<div id="messages"></div>
+<textarea id="chatText" maxlength="700" placeholder="Digite sua mensagem..."></textarea>
+<button onclick="sendMessage()">ENVIAR</button>
+</div>
+</section>
+
+<!-- TICKETS -->
+<section id="tickets" class="tab">
+<div class="card">
+<h2>Suporte</h2>
+<input id="ticketTitle" placeholder="Assunto do ticket">
+<textarea id="ticketText" placeholder="Explique o que aconteceu..."></textarea>
+<button onclick="createTicket()">ABRIR TICKET</button>
+</div>
+<div class="card">
+<h2>Meus tickets</h2>
+<div id="myTickets"></div>
+</div>
+<div class="card hidden" id="ticketConversation">
+<h2>Conversa do ticket</h2>
+<div id="ticketReplies"></div>
+<textarea id="replyText" placeholder="Escreva sua resposta..."></textarea>
+<button onclick="sendReply()">RESPONDER</button>
+</div>
+</section>
+
+<!-- VENDEDOR -->
+<section id="vendedor" class="tab">
+<div class="card">
+<h2>Seja vendedor</h2>
+<p>Envie uma solicitação para a administração.</p>
+<textarea id="sellerDescription" placeholder="Conte um pouco sobre o que deseja vender..."></textarea>
+<button onclick="sellerRequest()">ENVIAR SOLICITAÇÃO</button>
+<p id="sellerStatus" class="small"></p>
+</div>
+</section>
+
+<!-- CONTA -->
+<section id="conta" class="tab">
+<div class="card">
+<h2>Minha conta</h2>
+<p id="accountEmail"></p>
+<h2>Meus pedidos</h2>
+<div id="myOrders"></div>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="tab">
+<div class="card">
+<h2>Painel administrativo</h2>
+<nav>
+<button onclick="adminTab('dashboard',this)">Painel</button>
+<button onclick="adminTab('productsAdmin',this)">Produtos</button>
+<button onclick="adminTab('ordersAdmin',this)">Pedidos</button>
+<button onclick="adminTab('chatAdmin',this)">Chat</button>
+<button onclick="adminTab('ticketsAdmin',this)">Tickets</button>
+<button onclick="adminTab('sellersAdmin',this)">Vendedores</button>
+<button onclick="adminTab('settingsAdmin',this)">Configurações</button>
+<button onclick="adminTab('annAdmin',this)">Avisos</button>
+<button onclick="adminTab('adminsAdmin',this)">Administradores</button>
+</nav>
 </div>
 
-<div class="tabs">
-<button onclick="showTab('adminHome')">INÍCIO</button>
-<button onclick="showTab('productsTab')">PRODUTOS</button>
-<button onclick="showTab('ordersTab')">PEDIDOS</button>
-<button onclick="showTab('pricesTab')">PREÇOS</button>
-<button onclick="showTab('chatAdminTab')">CHAT</button>
-<button onclick="showTab('ticketsAdminTab')">TICKETS</button>
-<button onclick="showTab('sellersTab')">VENDEDORES</button>
-<button onclick="showTab('siteTab')">SITE</button>
-<button onclick="showTab('adminsTab')" id="adminsButton" class="hidden">ADMINISTRADORES</button>
+<div id="dashboard" class="adminTab card">
+<h2>Visão geral</h2>
+<div id="stats">Carregando...</div>
 </div>
 
-<div id="adminHome" class="panel">
-<h3>Central de controle</h3>
-<p>Gerencie a loja, a comunidade, os tickets, os vendedores e as configurações por aqui.</p>
-<button onclick="loadAllAdmin()">ATUALIZAR DADOS</button>
-</div>
-
-<div id="productsTab" class="panel hidden">
-<h3>Cadastrar ou editar produto</h3>
-<input id="editId" type="hidden">
-<input id="newName" placeholder="Nome do produto">
-<textarea id="newDescription" placeholder="Descrição"></textarea>
-<input id="newPrice" type="number" min="0.01" step="0.01" placeholder="Preço em reais">
-<input id="newCategory" placeholder="Categoria">
-<input id="newImage" placeholder="Link HTTPS da imagem (opcional)">
-<select id="newActive"><option value="true">Ativo</option><option value="false">Oculto</option></select>
-<button onclick="saveProduct()">SALVAR PRODUTO</button>
-<button class="gray" onclick="clearForm()">LIMPAR</button>
-<h3>Produtos cadastrados</h3>
+<div id="productsAdmin" class="adminTab card hidden">
+<h2>Cadastrar produto</h2>
+<input id="newProductName" placeholder="Nome do produto">
+<textarea id="newProductDescription" placeholder="Descrição"></textarea>
+<input id="newProductPrice" type="number" step="0.01" placeholder="Preço">
+<button onclick="addProduct()">CADASTRAR</button>
+<h2>Produtos cadastrados</h2>
 <div id="adminProducts"></div>
 </div>
 
-<div id="ordersTab" class="panel hidden">
-<h3>Gerenciar pedidos</h3>
-<input id="orderSearch" placeholder="Pesquisar cliente ou produto..." oninput="renderOrders()">
-<div id="ordersList"></div>
+<div id="ordersAdmin" class="adminTab card hidden">
+<h2>Pedidos</h2>
+<div id="adminOrders"></div>
 </div>
 
-<div id="pricesTab" class="panel hidden">
-<h3>Alterar preços em massa</h3>
-<input id="bulkAmount" type="number" min="0.01" step="0.01" placeholder="Valor ou porcentagem">
-<select id="bulkType"><option value="fixed">Valor em reais</option><option value="percent">Porcentagem</option></select>
-<button onclick="bulkPrice(1)">AUMENTAR TODOS</button>
-<button class="red" onclick="bulkPrice(-1)">DIMINUIR TODOS</button>
+<div id="chatAdmin" class="adminTab card hidden">
+<h2>Moderação do chat</h2>
+<div id="adminMessages"></div>
 </div>
 
-<div id="chatAdminTab" class="panel hidden">
-<h3>Moderação do chat</h3>
-<div id="adminChatMessages"></div>
+<div id="ticketsAdmin" class="adminTab card hidden">
+<h2>Tickets recebidos</h2>
+<div id="adminTickets"></div>
 </div>
 
-<div id="ticketsAdminTab" class="panel hidden">
-<h3>Todos os tickets</h3>
-<div id="allTickets"></div>
+<div id="sellersAdmin" class="adminTab card hidden">
+<h2>Solicitações de vendedores</h2>
+<div id="adminSellers"></div>
 </div>
 
-<div id="sellersTab" class="panel hidden">
-<h3>Solicitações de vendedores</h3>
-<div id="sellerRequests"></div>
+<div id="settingsAdmin" class="adminTab card hidden">
+<h2>Configurações do site</h2>
+<input id="settingWelcome" placeholder="Título ou texto de boas-vindas">
+<input id="settingPix" placeholder="Chave Pix">
+<input id="settingDiscord" placeholder="Link do Discord">
+<button onclick="saveSettings()">SALVAR CONFIGURAÇÕES</button>
 </div>
 
-<div id="siteTab" class="panel hidden">
-<h3>Editar página inicial</h3>
-<input id="siteTitle" placeholder="Título de boas-vindas">
-<textarea id="siteWelcome" placeholder="Texto de boas-vindas"></textarea>
-<input id="sitePix" placeholder="Chave PIX">
-<input id="siteDiscord" placeholder="Link do Discord">
-<input id="siteNotice" placeholder="Aviso da comunidade">
-<button onclick="saveSiteSettings()">SALVAR CONFIGURAÇÕES</button>
-<h3>Publicar aviso</h3>
-<input id="announcementTitle" placeholder="Título do aviso">
-<textarea id="announcementText" placeholder="Texto do aviso"></textarea>
-<button onclick="publishAnnouncement()">PUBLICAR AVISO</button>
+<div id="annAdmin" class="adminTab card hidden">
+<h2>Publicar aviso</h2>
+<textarea id="announcementText" placeholder="Escreva o aviso..."></textarea>
+<button onclick="addAnnouncement()">PUBLICAR</button>
 <div id="adminAnnouncements"></div>
 </div>
 
-<div id="adminsTab" class="panel hidden">
-<h3>GERENCIAR ADMINISTRADORES</h3>
-<p>Somente o proprietário pode adicionar ou remover administradores.</p>
-<input id="adminName" placeholder="Nome">
-<input id="adminEmail" type="email" placeholder="E-mail da conta">
+<div id="adminsAdmin" class="adminTab card hidden">
+<h2>Adicionar administrador</h2>
+<input id="newAdminEmail" type="email" placeholder="E-mail do administrador">
 <button onclick="addAdmin()">ADICIONAR ADMINISTRADOR</button>
 <div id="adminList"></div>
 </div>
 </section>
-</main>
 
-<div id="payment" class="modalbg">
-<div class="modal">
-<h2>SEU PEDIDO FOI REGISTRADO!</h2>
-<p id="purchaseInfo"></p>
-<p>Envie o PIX e abra um ticket no Discord com o comprovante. O item será entregue após a confirmação manual do pagamento.</p>
-<h3>CHAVE PIX</h3><strong id="pixDisplay">contabox856@gmail.com</strong>
-<button onclick="copyText(currentPix)">COPIAR PIX</button>
-<h3>DISCORD</h3>
-<button class="blue" onclick="copyText(currentDiscord)">COPIAR DISCORD</button>
-<button class="blue" onclick="openDiscord()">ENTRAR NO SERVIDOR</button>
-<button class="gray" onclick="closePayment()">FECHAR</button>
-</div>
-</div>
+</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
 const firebaseConfig={
  apiKey:"AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
  authDomain:"ff-code-center.firebaseapp.com",
  projectId:"ff-code-center"
 };
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-const OWNER="hyankk31@gmail.com";
-let user=null,adminAccess=false,productsData=[],ordersData=[],ticketsData=[],chatData=[];
-let currentTicket=null,currentPix="contabox856@gmail.com",currentDiscord="https://discord.gg/y9aY2ZUfw";
-let unsubChat=null,unsubAnnouncements=null;
 
-const $=id=>document.getElementById(id);
-function notice(t){$("message").textContent=t}
-function money(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
-function isOwner(){return !!user&&user.email.toLowerCase()===OWNER}
-function isAdmin(){return !!user&&adminAccess}
-function safeText(v){return String(v||"")}
-function toggleLogin(){$("loginArea").classList.toggle("hidden")}
-function showTab(id){
- ["adminHome","productsTab","ordersTab","pricesTab","chatAdminTab","ticketsAdminTab","sellersTab","siteTab","adminsTab"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
- if(id==="chatAdminTab")renderAdminChat();
- if(id==="ticketsAdminTab")loadAllTickets();
- if(id==="sellersTab")loadSellerRequests();
- if(id==="siteTab")loadSiteSettings();
- if(id==="adminsTab"&&isOwner())loadAdmins();
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+const OWNER="hyankk31@gmail.com";
+let user=null;
+let admin=false;
+let productsData=[];
+let currentTicket=null;
+let unsubscribeMessages=null;
+
+function el(id){return document.getElementById(id)}
+function msg(t){el("loginMessage").textContent=t}
+
+function login(){
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ if(!email||!password)return msg("Preencha e-mail e senha.");
+ auth.signInWithEmailAndPassword(email,password)
+ .catch(e=>msg(e.message));
 }
-async function register(){
- let e=$("email").value.trim(),p=$("password").value;
- if(!e||p.length<6)return notice("Informe e-mail e senha com pelo menos 6 caracteres.");
- try{await auth.createUserWithEmailAndPassword(e,p);notice("Conta criada!")}
- catch(err){notice(err.message)}
+
+function register(){
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ if(password.length<6)return msg("A senha precisa ter pelo menos 6 caracteres.");
+ auth.createUserWithEmailAndPassword(email,password)
+ .catch(e=>msg(e.message));
 }
-async function login(){
- try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}
- catch(err){notice(err.message)}
+
+function googleLogin(){
+ const provider=new firebase.auth.GoogleAuthProvider();
+ auth.signInWithPopup(provider).catch(e=>msg(e.message));
 }
-async function googleLogin(){
- try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
- catch(err){notice(err.message)}
+
+function logout(){auth.signOut()}
+
+function showTab(id,btn){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ el(id).classList.add("active");
+ document.querySelectorAll("#mainNav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="loja")loadProducts();
+ if(id==="chat")loadChat();
+ if(id==="tickets")loadMyTickets();
+ if(id==="conta")loadMyOrders();
+ if(id==="admin"&&admin)loadAdmin();
 }
-async function logout(){await auth.signOut()}
-async function checkAdmin(){
- if(!user)return false;
- if(isOwner())return true;
- let d=await db.collection("admins").doc(user.email.toLowerCase()).get();
- return d.exists;
+
+function adminTab(id,btn){
+ document.querySelectorAll(".adminTab").forEach(x=>x.classList.add("hidden"));
+ el(id).classList.remove("hidden");
+ document.querySelectorAll("#admin nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ loadAdminSection(id);
 }
 
 auth.onAuthStateChanged(async u=>{
- user=u;adminAccess=false;
- $("loginButton").classList.toggle("hidden",!!u);
- $("logoutButton").classList.toggle("hidden",!u);
- $("loginArea").classList.add("hidden");
- try{adminAccess=await checkAdmin()}catch(e){notice("Erro ao verificar administrador: "+e.message)}
- $("adminArea").classList.toggle("hidden",!adminAccess);
- $("adminsButton").classList.toggle("hidden",!isOwner());
- $("adminWelcome").textContent=isOwner()?"Proprietário principal":"Administrador";
- notice(u?"Conectado: "+u.email:"Entre na sua conta para comprar e participar.");
- await loadProducts();
- await loadSiteSettings();
- startChat();
+ user=u;
+ if(unsubscribeMessages){unsubscribeMessages();unsubscribeMessages=null}
+ if(!u){
+  el("loginScreen").classList.remove("hidden");
+  el("site").classList.add("hidden");
+  return;
+ }
+ admin=u.email===OWNER;
+ if(!admin){
+  try{
+   const a=await db.collection("admins").doc(u.email.toLowerCase()).get();
+   admin=a.exists;
+  }catch(e){}
+ }
+ el("loginScreen").classList.add("hidden");
+ el("site").classList.remove("hidden");
+ el("welcomeUser").textContent="Bem-vindo, "+(u.displayName||u.email);
+ el("accountEmail").textContent="E-mail: "+u.email;
+ el("adminButton").classList.toggle("hidden",!admin);
+ await loadSettings();
  loadAnnouncements();
- loadMyTickets();
- loadSellerStatus();
- if(adminAccess)await loadAllAdmin();
+ showTab("inicio",el("mainNav").querySelector("button"));
 });
 
-async function loadProducts(){
+async function loadSettings(){
  try{
-  let s=await db.collection("products").get();
-  productsData=s.docs.map(d=>({id:d.id,...d.data()}));
-  renderProducts();if(adminAccess)renderAdminProducts();updateStats();
- }catch(e){$("products").textContent="Erro: "+e.message}
-}
-function renderProducts(){
- let q=$("productSearch").value.toLowerCase(),area=$("products");area.innerHTML="";
- let list=productsData.filter(p=>p.active!==false&&[p.name,p.description,p.category].some(v=>safeText(v).toLowerCase().includes(q)));
- if(!list.length){area.textContent="Nenhum produto encontrado.";return}
- list.forEach(p=>{
-  let c=document.createElement("div");c.className="card";
-  if(p.image){let im=document.createElement("img");im.src=p.image;im.alt=p.name||"Produto";im.style="width:100%";im.style.maxHeight="150px";im.style.objectFit="cover";im.onerror=()=>im.remove();c.append(im)}
-  let h=document.createElement("h3");h.textContent=p.name||"Produto";
-  let d=document.createElement("p");d.textContent=p.description||"";
-  let pr=document.createElement("p");pr.className="price";pr.textContent=money(p.price);
-  let b=document.createElement("button");b.textContent="COMPRAR";b.onclick=()=>buyProduct(p);
-  c.append(h,d,pr,b);area.append(c);
- });
-}
-function renderAdminProducts(){
- if(!isAdmin())return;
- let a=$("adminProducts");a.innerHTML="";
- productsData.forEach(p=>{
-  let c=document.createElement("div");c.className="card";
-  let t=document.createElement("b");t.textContent=p.name||"Produto";
-  let s=document.createElement("p");s.textContent=money(p.price)+" • "+(p.active===false?"Oculto":"Ativo");
-  let e=document.createElement("button");e.textContent="EDITAR";e.onclick=()=>editProduct(p);
-  let x=document.createElement("button");x.className="gray";x.textContent=p.active===false?"ATIVAR":"OCULTAR";x.onclick=()=>toggleProduct(p);
-  let del=document.createElement("button");del.className="red";del.textContent="EXCLUIR";del.onclick=()=>deleteProduct(p);
-  c.append(t,s,e,x,del);a.append(c);
- });
-}
-function clearForm(){["editId","newName","newDescription","newPrice","newCategory","newImage"].forEach(x=>$(x).value="");$("newActive").value="true"}
-function editProduct(p){
- $("editId").value=p.id;$("newName").value=p.name||"";$("newDescription").value=p.description||"";
- $("newPrice").value=p.price||"";$("newCategory").value=p.category||"";$("newImage").value=p.image||"";
- $("newActive").value=String(p.active!==false);showTab("productsTab");
-}
-async function saveProduct(){
- if(!isAdmin())return notice("Acesso negado.");
- let id=$("editId").value,name=$("newName").value.trim(),description=$("newDescription").value.trim();
- let price=Number($("newPrice").value),category=$("newCategory").value.trim(),image=$("newImage").value.trim(),active=$("newActive").value==="true";
- if(!name||!Number.isFinite(price)||price<=0)return notice("Informe nome e preço válido.");
- if(image&&!/^https:\/\//i.test(image))return notice("A imagem precisa usar link HTTPS.");
- try{
-  let data={name,description,price,category,image,active,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-  if(id)await db.collection("products").doc(id).update(data);
-  else await db.collection("products").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  clearForm();notice("Produto salvo!");await loadProducts();
- }catch(e){notice(e.message)}
-}
-async function toggleProduct(p){
- try{await db.collection("products").doc(p.id).update({active:p.active===false});await loadProducts()}
- catch(e){notice(e.message)}
-}
-async function deleteProduct(p){
- if(!confirm("Excluir "+p.name+"?"))return;
- try{await db.collection("products").doc(p.id).delete();await loadProducts()}
- catch(e){notice(e.message)}
-}
-async function bulkPrice(dir){
- if(!isAdmin())return;
- let amount=Number($("bulkAmount").value),type=$("bulkType").value;
- if(!Number.isFinite(amount)||amount<=0)return notice("Informe um valor válido.");
- if(!confirm("Alterar todos os preços?"))return;
- try{
-  for(let i=0;i<productsData.length;i+=400){
-   let batch=db.batch();
-   productsData.slice(i,i+400).forEach(p=>{
-    let n=Number(p.price||0);
-    n=type==="percent"?n*(1+dir*amount/100):n+dir*amount;
-    batch.update(db.collection("products").doc(p.id),{price:Math.max(.01,Math.round(n*100)/100)});
-   });
-   await batch.commit();
+  const d=await db.collection("siteSettings").doc("public").get();
+  if(d.exists){
+   const x=d.data();
+   el("welcomeText").textContent=x.welcome||"Bem-vindo à QUICK DEATH!";
+   el("settingWelcome").value=x.welcome||"";
+   el("settingPix").value=x.pix||"";
+   el("settingDiscord").value=x.discord||"";
   }
-  await loadProducts();notice("Preços atualizados!");
- }catch(e){notice(e.message)}
+ }catch(e){}
 }
-async function buyProduct(p){
- if(!user){$("loginArea").classList.remove("hidden");return notice("Entre na sua conta antes de comprar.")}
- try{
-  await db.collection("orders").add({userId:user.uid,email:user.email,productId:p.id,productName:p.name||"Produto",price:Number(p.price),status:"Aguardando pagamento",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  $("purchaseInfo").textContent="Produto: "+p.name+" | Valor: "+money(p.price);
-  $("payment").style.display="flex";notice("Pedido registrado!");
-  if(adminAccess)loadOrders();
- }catch(e){notice("Erro ao registrar pedido: "+e.message)}
+
+async function saveSettings(){
+ if(!admin)return;
+ await db.collection("siteSettings").doc("public").set({
+  welcome:el("settingWelcome").value,
+  pix:el("settingPix").value,
+  discord:el("settingDiscord").value
+ },{merge:true});
+ alert("Configurações salvas!");
+ loadSettings();
 }
-function closePayment(){$("payment").style.display="none"}
-function openDiscord(){window.open(currentDiscord,"_blank")}
-async function copyText(t){
- try{await navigator.clipboard.writeText(t);notice("Copiado!")}
- catch(e){notice("Copie manualmente: "+t)}
+
+async function loadProducts(){
+ const s=await db.collection("products").get();
+ productsData=s.docs.map(d=>({id:d.id,...d.data()}));
+ renderProducts();
 }
-async function loadOrders(){
- if(!isAdmin())return;
- try{let s=await db.collection("orders").get();ordersData=s.docs.map(d=>({id:d.id,...d.data()}));renderOrders();updateStats()}
- catch(e){notice("Erro nos pedidos: "+e.message)}
-}
-function renderOrders(){
- if(!isAdmin())return;
- let a=$("ordersList");a.innerHTML="",q=$("orderSearch").value.toLowerCase();
- let list=ordersData.filter(o=>safeText(o.email).toLowerCase().includes(q)||safeText(o.productName).toLowerCase().includes(q));
- if(!list.length){a.textContent="Nenhum pedido.";return}
- list.forEach(o=>{
-  let c=document.createElement("div");c.className="card";
-  let p=document.createElement("p");p.textContent=(o.productName||"Produto")+" • "+money(o.price)+" • "+(o.email||"")+" • "+(o.status||"");
-  let s=document.createElement("select");
-  ["Aguardando pagamento","Pagamento confirmado","Em andamento","Entregue","Cancelado"].forEach(v=>{let op=document.createElement("option");op.value=v;op.textContent=v;s.append(op)});
-  s.value=o.status||"Aguardando pagamento";
-  let b=document.createElement("button");b.textContent="SALVAR STATUS";b.onclick=()=>updateOrder(o.id,s.value);
-  let d=document.createElement("button");d.className="red";d.textContent="EXCLUIR";d.onclick=()=>deleteOrder(o);
-  c.append(p,s,b,d);a.append(c);
+
+function renderProducts(){
+ const q=el("productSearch").value.toLowerCase();
+ el("products").innerHTML="";
+ productsData.filter(p=>p.active!==false&&
+ (p.name||"").toLowerCase().includes(q)).forEach(p=>{
+  const d=document.createElement("div");
+  d.className="item";
+  d.innerHTML="<b>"+safe(p.name)+"</b><p>"+safe(p.description||"")+
+  "</p><p>R$ "+Number(p.price||0).toFixed(2)+"</p>";
+  const b=document.createElement("button");
+  b.textContent="COMPRAR";
+  b.onclick=()=>buy(p);
+  d.appendChild(b);
+  el("products").appendChild(d);
  });
 }
-async function updateOrder(id,status){
- try{await db.collection("orders").doc(id).update({status});await loadOrders();notice("Pedido atualizado")}
- catch(e){notice(e.message)}
+
+async function buy(p){
+ const settings=(await db.collection("siteSettings").doc("public").get()).data()||{};
+ await db.collection("orders").add({
+  userId:user.uid,
+  email:user.email,
+  productId:p.id,
+  productName:p.name,
+  price:Number(p.price||0),
+  status:"Aguardando pagamento",
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ alert("Pedido criado! Chave Pix: "+(settings.pix||"Consulte a administração")+
+ "\nDiscord: "+(settings.discord||""));
 }
-async function deleteOrder(o){
- if(!confirm("Excluir pedido?"))return;
- try{await db.collection("orders").doc(o.id).delete();await loadOrders()}
- catch(e){notice(e.message)}
+
+async function addProduct(){
+ if(!admin)return;
+ const name=el("newProductName").value.trim();
+ const price=Number(el("newProductPrice").value);
+ if(!name||!Number.isFinite(price)||price<0)return alert("Confira nome e preço.");
+ await db.collection("products").add({
+  name,
+  description:el("newProductDescription").value,
+  price,
+  active:true,
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ el("newProductName").value="";
+ el("newProductDescription").value="";
+ el("newProductPrice").value="";
+ loadProducts();
+ loadAdminSection("productsAdmin");
 }
-async function addAdmin(){
- if(!isOwner())return notice("Somente o proprietário pode fazer isso.");
- let name=$("adminName").value.trim(),email=$("adminEmail").value.trim().toLowerCase();
- if(!name||!email.includes("@"))return notice("Preencha nome e e-mail válido.");
- if(email===OWNER)return notice("Esse usuário já é o proprietário.");
- try{
-  await db.collection("admins").doc(email).set({name,email,createdAt:firebase.firestore.FieldValue.serverTimestam
+
+async function loadChat(){
+ const box=el("messages");
+ box.innerHTML="Carregando...";
+ const ref=db.collection("messages").orderBy("createdAt","desc").limit(60);
+ unsubscribeMessages=ref.onSnapshot(s=>{
+  box.innerHTML="";
+  s.docs.reverse().forEach(d=>{
+   const m=d.data();
+   const div=document.createElement("div");
+   div.className="item";
+   div.textContent=(m.email||"Usuário")+": "+(m.text||"");
+   box.appendChild(div);
+  });
+ });
+}
+
+async function sendMessage(){
+ const text=el("chatText").value.trim();
+ if(!text)return;
+ await db.collection("messages").add({
+  uid:user.uid,email:user.email,text,
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ el("chatText").value="";
+}
+
+async function createTicket(){
+ const title=el("ticketTitle").value.trim();
+ const text=el("ticketText").value.trim();
+ if(!title||!text)return alert("Preencha o assunto e a mensagem.");
+ await db.collection("tickets").add({
+  uid:user.uid,email:user.email,title,text,
+  status:"Aberto",
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ el("ticketTitle").value="";
+ el("ticketText").value="";
+ alert("Ticket enviado!");
+ loadMyTickets();
+}
+
+async function loadMyTickets(){
+ const s=await db.collection("tickets").where("uid","==",user.uid).get();
+ el("myTickets").innerHTML="";
+ s.forEach(d=>{
+  const t=d.data();
+  const b=document.createElement("button");
+  b.className="secondary";
+  b.textContent=t.title+" — "+t.status;
+  b.onclick=()=>openTicket(d.id,t);
+  el("myTickets").appendChild(b);
+ });
+}
+
+async function openTicket(id,t){
+ currentTicket=id;
+ el("ticketConversation").classList.remove("hidden");
+ const s=await db.collection("tickets").doc(id).collection("replies").orderBy("createdAt").get();
+ el("ticketReplies").innerHTML="";
+ s.forEach(d=>{
+  const r=d.data();
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent=(r.email||"Usuário")+": "+r.text;
+  el("ticketReplies").appendChild(div);
+ });
+}
+
+async function sendReply(){
+ const text=el("replyText").value.trim();
+ if(!text||!currentTicket)return;
+ await db.collection("tickets").doc(currentTicket).collection("replies").add({
+  uid:user.uid,email:user.email,text,admin,
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ el("replyText").value="";
+ const t=await db.collection("tickets").doc(currentTicket).get();
+ openTicket(currentTicket,t.data());
+}
+
+async function sellerRequest(){
+ const description=el("sellerDescription").value.trim();
+ if(!description)return alert("Escreva sua solicitação.");
+ await db.collection("sellerRequests").doc(user.uid).set({
+  uid:user.uid,email:user.email,description,status:"Pendente",
+  createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ el("sellerStatus").textContent="Solicitação enviada!";
+ el("sellerDescription").value="";
+}
+
+async function loadMyOrders(){
+ const s=await db.collection("orders").where("userId","==",user.uid).get();
+ el("myOrders").innerHTML="";
+ s.forEach(d=>{
+  const x=d.data();
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent=(x.productName||"Produto")+" — R$ "+
+  Number(x.price||0).toFixed(2)+" — "+x.status;
+  el("myOrders").appendChild(div);
+ });
+}
+
+async function loadAnnouncements(){
+ const s=await db.collection("announcements").orderBy("createdAt","desc").limit(30).get();
+ el("announcements").innerHTML="";
+ s.forEach(d=>{
+  const div=document.createElement("div");
+  div.className="item";
+  div.textContent=d.data().text||"";
+  el("announcements").appendChild(div);
+ });
+}
+
+async function addAnnouncement(){
+ if(!admin)return;
+ const text=el("announcementText").value.trim();
+ if(!text)return;
+ await db.collection("announcements").add({
+  text,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ el("announcementText").value="";
+ loadAnnouncements();
+ loadAdminSection("annAdmin");
+}
+
+async function loadAdmin(){
+ if(!admin)return;
+ loadAdminSection("dashboard");
+}
+
+async function loadAdminSection(id){
+ if(!admin)return;
+ if(id==="dashboard"){
+  const [p,o,t,s]=await Promise.all([
+   db.collection("products").get(),
+   db.collection("orders").get(),
+   db.collection("tickets").get(),
+   db.collection("sellerRequests").get()
+  ]);
+  el("stats").textContent="Produtos: "+p.size+" | Pedidos: "+o.size+
+  " | Tickets: "+t.size+" | Solicitações de vendedores: "+s.size;
+ }
+ if(id==="productsAdmin"){
+  const s=await db.collection("products").get();
+  el("adminProducts").innerHTML="";
+  s.forEach(d=>{
+   const p=d.data();
+   const div=document.createElement("div");
+   div.className="item";
+   const title=document.createElement("b");
+   title.textContent=p.name+" — R$ "+Number(p.price||0).toFixed(2);
+   const price=document.createElement("input");
+   price.type="number";price.step="0.01";price.value=p.price||0;
+   const save=document.createElement("button");
+   save.textContent="SALVAR PREÇO";
+   save.onclick=async()=>{
+    await db.collection("products").doc(d.id).update({price:Number(price.value)});
+    alert("Preço atualizado!");
+   };
+   const toggle=document.createElement("button");
+   toggle.className="secondary";
+   toggle.textContent=p.active===false?"ATIVAR":"DESATIVAR";
+   toggle.onclick=async()=>{
+    await db.collection("products").doc(d.id).update({active:p.active===false});
+    loadAdminSection(id);
+   };
+   const del=document.createElement("button");
+   del.className="secondary";del.textContent="EXCLUIR";
+   del.onclick=async()=>{
+    if(confirm("Excluir este produto?")){
+     await db.collection("products").doc(d.id).delete();
+     loadAdminSection(id);
+    }
+   };
+   div.append(title,price,save,toggle,del);
+   el("adminProducts").appendChild(div);
+  });
+ }
+ if(id==="ordersAdmin"){
+  const s=await db.collection("orders").get();
+  el("adminOrders").innerHTML="";
+  s.forEach(d=>{
+   const x=d.data(),div=document.createElement("div");
+   div.className="item";
+   div.textContent=(x.productName||"Produto")+" — "+x.email+" — "+x.status;
+   const input=document.createElement("input");
+   input.placeholder="Novo status";
+   const b=document.createElement("button");
+   b.textContent="ATUALIZAR STATUS";
+   b.onclick=async()=>{
+    if(input.value.trim()){
+     await db.collection("orders").doc(d.id).update({status:input.value.trim()});
+     loadAdminSection(id);
+    }
+   };
+   div.append(input,b);el("adminOrders").appendChild(div);
+  });
+ }
+ if(id==="chatAdmin"){
+  const s=await db.collection("messages").orderBy("createdAt","desc").limit(60).get();
+  el("adminMessages").innerHTML="";
+  s.forEach(d=>{
+   const div=document.createElement("div");div.className="item";
+   div.textContent=(d.data().email||"Usuário")+": "+d.data().text;
+   const b=document.createElement("button");b.textContent="APAGAR MENSAGEM";
+   b.onclick=async()=>{await d.ref.delete();loadAdminSection(id)};
+   div.appendChild(b);el("adminMessages").appendChild(div);
+  });
+ }
+ if(id==="ticketsAdmin"){
+  const s=await db.collection("tickets").get();
+  el("adminTickets").innerHTML="";
+  s.forEach(d=>{
+   const t=d.data(),div=document.createElement("div");div.className="item";
+   div.textContent=t.title+" — "+t.email+" — "+t.status;
+   const b=document.createElement("button");b.textContent="FECHAR TICKET";
+   b.onclick=async()=>{await d.ref.update({status:"Fechado"});loadAdminSection(id)};
+   div.appendChild(b);el("adminTickets").appendChild(div);
+  });
+ }
+ if(id==="sellersAdmin"){
+  const s=await db.collection("sellerRequests").get();
+  el("adminSellers").innerHTML="";
+  s.forEach(d=>{
+   const x=d.data(),div=document.createElement("div");div.className="item";
+   div.textContent=x.email+" — "+x.description+" — "+x.status;
+   const b=document.c
