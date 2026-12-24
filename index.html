@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,7 +6,7 @@
 <title>QUICK DEATH</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b12;color:white;font-family:Arial}
+body{margin:0;background:#090b12;color:#fff;font-family:Arial,sans-serif}
 header{background:#141927;padding:20px;text-align:center}
 header h1{color:#ff3434;margin:0}
 main{max-width:1000px;margin:auto;padding:14px}
@@ -15,13 +14,13 @@ main{max-width:1000px;margin:auto;padding:14px}
 h2{color:#ff4545}
 input,textarea,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #343b50;background:#0d1220;color:white}
 textarea{min-height:85px}
-button{background:#e52d38;border:0;font-weight:bold}
-button.secondary{background:#293248}
-button.danger{background:#84232c}
+button{background:#e52d38;border:0;font-weight:bold;cursor:pointer}
+.secondary{background:#293248}
+.danger{background:#84232c}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 nav button{flex:1;min-width:85px;background:#20283a}
 nav button.active{background:#e52d38}
-.tab,.adminTab{display:none}
+.tab{display:none}
 .tab.active{display:block}
 .hidden{display:none!important}
 .item{padding:12px 0;border-bottom:1px solid #30374a}
@@ -30,16 +29,14 @@ nav button.active{background:#e52d38}
 </style>
 </head>
 <body>
-
 <header>
 <h1>QUICK DEATH</h1>
 <p class="small">Central da comunidade</p>
 </header>
-
 <section id="loginScreen">
 <div class="card">
 <h2>Entrar na conta</h2>
-<p class="small">Entre ou crie sua conta para acessar o site.</p>
+<p class="small">Entre ou crie sua conta para acessar a QUICK DEATH.</p>
 <input id="email" type="email" placeholder="Seu e-mail">
 <input id="password" type="password" placeholder="Sua senha">
 <button onclick="login()">ENTRAR</button>
@@ -48,14 +45,11 @@ nav button.active{background:#e52d38}
 <p id="loginMessage" class="status"></p>
 </div>
 </section>
-
 <main id="site" class="hidden">
-
 <div class="card">
 <p id="welcomeUser"></p>
 <button class="secondary" onclick="logout()">SAIR DA CONTA</button>
 </div>
-
 <nav id="mainNav">
 <button class="active" onclick="showTab('inicio',this)">Início</button>
 <button onclick="showTab('loja',this)">Loja</button>
@@ -65,7 +59,6 @@ nav button.active{background:#e52d38}
 <button onclick="showTab('conta',this)">Minha conta</button>
 <button id="adminButton" class="hidden" onclick="showTab('admin',this)">Admin</button>
 </nav>
-
 <section id="inicio" class="tab active">
 <div class="card">
 <h2 id="welcomeTitle">Bem-vindo à QUICK DEATH!</h2>
@@ -76,7 +69,6 @@ nav button.active{background:#e52d38}
 <div id="announcements"></div>
 </div>
 </section>
-
 <section id="loja" class="tab">
 <div class="card">
 <h2>Loja</h2>
@@ -84,7 +76,6 @@ nav button.active{background:#e52d38}
 <div id="products"></div>
 </div>
 </section>
-
 <section id="chat" class="tab">
 <div class="card">
 <h2>Chat da comunidade</h2>
@@ -94,7 +85,6 @@ nav button.active{background:#e52d38}
 <p id="chatStatus" class="status"></p>
 </div>
 </section>
-
 <section id="tickets" class="tab">
 <div class="card">
 <h2>Abrir ticket</h2>
@@ -115,7 +105,6 @@ nav button.active{background:#e52d38}
 <p id="replyStatus" class="status"></p>
 </div>
 </section>
-
 <section id="vendedor" class="tab">
 <div class="card">
 <h2>Seja vendedor</h2>
@@ -124,7 +113,6 @@ nav button.active{background:#e52d38}
 <p id="sellerStatus" class="status"></p>
 </div>
 </section>
-
 <section id="conta" class="tab">
 <div class="card">
 <h2>Minha conta</h2>
@@ -133,7 +121,6 @@ nav button.active{background:#e52d38}
 <div id="myOrders"></div>
 </div>
 </section>
-
 <section id="admin" class="tab">
 <div class="card">
 <h2>Painel administrativo</h2>
@@ -149,13 +136,11 @@ nav button.active{background:#e52d38}
 <button onclick="adminTab('adminsAdmin',this)">Administradores</button>
 </nav>
 </div>
-
-<div id="dashboard" class="adminTab card">
+<div id="dashboard" class="card adminTab">
 <h2>Visão geral</h2>
 <div id="stats"></div>
 </div>
-
-<div id="productsAdmin" class="adminTab card hidden">
+<div id="productsAdmin" class="card adminTab hidden">
 <h2>Cadastrar produto</h2>
 <input id="newProductName" placeholder="Nome">
 <textarea id="newProductDescription" placeholder="Descrição"></textarea>
@@ -164,28 +149,23 @@ nav button.active{background:#e52d38}
 <h2>Produtos cadastrados</h2>
 <div id="adminProducts"></div>
 </div>
-
-<div id="ordersAdmin" class="adminTab card hidden">
+<div id="ordersAdmin" class="card adminTab hidden">
 <h2>Pedidos</h2>
 <div id="adminOrders"></div>
 </div>
-
-<div id="chatAdmin" class="adminTab card hidden">
+<div id="chatAdmin" class="card adminTab hidden">
 <h2>Moderação do chat</h2>
 <div id="adminMessages"></div>
 </div>
-
-<div id="ticketsAdmin" class="adminTab card hidden">
+<div id="ticketsAdmin" class="card adminTab hidden">
 <h2>Tickets recebidos</h2>
 <div id="adminTickets"></div>
 </div>
-
-<div id="sellersAdmin" class="adminTab card hidden">
+<div id="sellersAdmin" class="card adminTab hidden">
 <h2>Solicitações de vendedores</h2>
 <div id="adminSellers"></div>
 </div>
-
-<div id="settingsAdmin" class="adminTab card hidden">
+<div id="settingsAdmin" class="card adminTab hidden">
 <h2>Configurações</h2>
 <input id="settingWelcomeTitle" placeholder="Título de boas-vindas">
 <textarea id="settingWelcome" placeholder="Texto de boas-vindas"></textarea>
@@ -193,15 +173,13 @@ nav button.active{background:#e52d38}
 <input id="settingDiscord" placeholder="Link do Discord">
 <button onclick="saveSettings()">SALVAR</button>
 </div>
-
-<div id="annAdmin" class="adminTab card hidden">
+<div id="annAdmin" class="card adminTab hidden">
 <h2>Publicar aviso</h2>
 <textarea id="announcementText" placeholder="Escreva o aviso"></textarea>
 <button onclick="addAnnouncement()">PUBLICAR</button>
 <div id="adminAnnouncements"></div>
 </div>
-
-<div id="adminsAdmin" class="adminTab card hidden">
+<div id="adminsAdmin" class="card adminTab hidden">
 <h2>Adicionar administrador</h2>
 <input id="newAdminEmail" type="email" placeholder="E-mail">
 <button onclick="addAdmin()">ADICIONAR</button>
@@ -209,407 +187,433 @@ nav button.active{background:#e52d38}
 </div>
 </section>
 </main>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
 const firebaseConfig={
- apiKey:"AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
- authDomain:"ff-code-center.firebaseapp.com",
- projectId:"ff-code-center"
+apiKey:"AIzaSyCQdNiaIO-rWfNq9KokxneYETei3gR2k6c",
+authDomain:"ff-code-center.firebaseapp.com",
+projectId:"ff-code-center"
 };
-
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
-
 const OWNER="hyankk31@gmail.com";
-let user=null;
-let admin=false;
-let productsData=[];
-let currentTicket=null;
-let unsubscribeMessages=null;
-
+let user=null,admin=false,productsData=[],currentTicket=null,unsubscribeMessages=null;
 const $=id=>document.getElementById(id);
-const errorText=e=>e.code ? e.code+" — "+e.message : e.message;
-
+const errorText=e=>e.code?e.code+" — "+e.message:e.message;
 async function login(){
- try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  if(!email||!password)throw new Error("Preencha e-mail e senha.");
-  $("loginMessage").textContent="Entrando...";
-  await auth.signInWithEmailAndPassword(email,password);
- }catch(e){$("loginMessage").textContent="Erro: "+errorText(e)}
+try{
+const email=$("email").value.trim(),password=$("password").value;
+if(!email||!password)throw new Error("Preencha e-mail e senha.");
+$("loginMessage").textContent="Entrando...";
+await auth.signInWithEmailAndPassword(email,password);
+}catch(e){$("loginMessage").textContent="Erro: "+errorText(e)}
 }
-
 async function register(){
- try{
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  if(!email||!password)throw new Error("Preencha e-mail e senha.");
-  if(password.length<6)throw new Error("A senha precisa ter pelo menos 6 caracteres.");
-  $("loginMessage").textContent="Criando conta...";
-  await auth.createUserWithEmailAndPassword(email,password);
- }catch(e){$("loginMessage").textContent="Erro: "+errorText(e)}
+try{
+const email=$("email").value.trim(),password=$("password").value;
+if(!email||!password)throw new Error("Preencha e-mail e senha.");
+if(password.length<6)throw new Error("A senha precisa ter pelo menos 6 caracteres.");
+$("loginMessage").textContent="Criando conta...";
+await auth.createUserWithEmailAndPassword(email,password);
+}catch(e){$("loginMessage").textContent="Erro: "+errorText(e)}
 }
-
 async function googleLogin(){
- try{
-  $("loginMessage").textContent="Abrindo o Google...";
-  const provider=new firebase.auth.GoogleAuthProvider();
-  await auth.signInWithRedirect(provider);
- }catch(e){$("loginMessage").textContent="Erro: "+errorText(e)}
+try{
+$("loginMessage").textContent="Conectando ao Google...";
+const provider=new firebase.auth.GoogleAuthProvider();
+await auth.signInWithRedirect(provider);
+}catch(e){$("loginMessage").textContent="Erro Google: "+errorText(e)}
 }
-
-auth.getRedirectResult().catch(e=>{
- $("loginMessage").textContent="Erro no Google: "+errorText(e);
+auth.getRedirectResult().then(result=>{
+if(result.user)$("loginMessage").textContent="Login realizado!";
+}).catch(e=>{
+$("loginMessage").textContent="Erro Google: "+errorText(e);
 });
-
 function logout(){auth.signOut()}
-
 auth.onAuthStateChanged(async u=>{
- user=u;
- if(unsubscribeMessages){unsubscribeMessages();unsubscribeMessages=null}
- if(!u){
-  $("loginScreen").classList.remove("hidden");
-  $("site").classList.add("hidden");
-  return;
- }
- admin=u.email?.toLowerCase()===OWNER;
- try{
-  if(!admin){
-   const a=await db.collection("admins").doc(u.email.toLowerCase()).get();
-   admin=a.exists;
-  }
- }catch(e){console.error(e)}
- $("loginScreen").classList.add("hidden");
- $("site").classList.remove("hidden");
- $("welcomeUser").textContent="Bem-vindo, "+(u.displayName||u.email);
- $("accountEmail").textContent="E-mail: "+u.email;
- $("adminButton").classList.toggle("hidden",!admin);
- await loadSettings();
- await loadAnnouncements();
- showTab("inicio",$("mainNav").querySelector("button"));
+user=u;
+if(unsubscribeMessages){unsubscribeMessages();unsubscribeMessages=null}
+if(!u){
+$("loginScreen").classList.remove("hidden");
+$("site").classList.add("hidden");
+return;
+}
+admin=u.email?.toLowerCase()===OWNER;
+try{
+if(!admin){
+const a=await db.collection("admins").doc(u.email.toLowerCase()).get();
+admin=a.exists;
+}
+}catch(e){console.error(e)}
+$("loginScreen").classList.add("hidden");
+$("site").classList.remove("hidden");
+$("welcomeUser").textContent="Bem-vindo, "+(u.displayName||u.email);
+$("accountEmail").textContent="E-mail: "+u.email;
+$("adminButton").classList.toggle("hidden",!admin);
+await loadSettings();
+await loadAnnouncements();
+showTab("inicio",$("mainNav").querySelector("button"));
 });
-
 function showTab(id,btn){
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
- $(id).classList.add("active");
- document.querySelectorAll("#mainNav button").forEach(x=>x.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(id==="loja")loadProducts();
- if(id==="chat")loadChat();
- if(id==="tickets")loadMyTickets();
- if(id==="conta")loadMyOrders();
- if(id==="admin"&&admin)loadAdmin();
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+$(id).classList.add("active");
+document.querySelectorAll("#mainNav button").forEach(x=>x.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(id==="loja")loadProducts();
+if(id==="chat")loadChat();
+if(id==="tickets")loadMyTickets();
+if(id==="conta")loadMyOrders();
+if(id==="admin"&&admin)loadAdmin();
 }
-
 function adminTab(id,btn){
- document.querySelectorAll(".adminTab").forEach(x=>x.classList.add("hidden"));
- $(id).classList.remove("hidden");
- document.querySelectorAll("#adminNav button").forEach(x=>x.classList.remove("active"));
- if(btn)btn.classList.add("active");
- loadAdminSection(id);
+document.querySelectorAll(".adminTab").forEach(x=>x.classList.add("hidden"));
+$(id).classList.remove("hidden");
+document.querySelectorAll("#adminNav button").forEach(x=>x.classList.remove("active"));
+if(btn)btn.classList.add("active");
+loadAdminSection(id);
 }
-
 async function loadSettings(){
- try{
-  const d=await db.collection("siteSettings").doc("public").get();
-  const x=d.exists?d.data():{};
-  $("welcomeTitle").textContent=x.welcomeTitle||"Bem-vindo à QUICK DEATH!";
-  $("welcomeText").textContent=x.welcome||"Confira nossa loja e participe da comunidade.";
-  $("settingWelcomeTitle").value=x.welcomeTitle||"";
-  $("settingWelcome").value=x.welcome||"";
-  $("settingPix").value=x.pix||"";
-  $("settingDiscord").value=x.discord||"";
- }catch(e){console.error(e)}
+try{
+const d=await db.collection("siteSettings").doc("public").get();
+const x=d.exists?d.data():{};
+$("welcomeTitle").textContent=x.welcomeTitle||"Bem-vindo à QUICK DEATH!";
+$("welcomeText").textContent=x.welcome||"Confira nossa loja e participe da comunidade.";
+$("settingWelcomeTitle").value=x.welcomeTitle||"";
+$("settingWelcome").value=x.welcome||"";
+$("settingPix").value=x.pix||"";
+$("settingDiscord").value=x.discord||"";
+}catch(e){console.error(e)}
 }
-
 async function saveSettings(){
- if(!admin)return;
- try{
-  await db.collection("siteSettings").doc("public").set({
-   welcomeTitle:$("settingWelcomeTitle").value,
-   welcome:$("settingWelcome").value,
-   pix:$("settingPix").value,
-   discord:$("settingDiscord").value
-  },{merge:true});
-  alert("Configurações salvas!");
-  loadSettings();
- }catch(e){alert(errorText(e))}
+if(!admin)return;
+try{
+await db.collection("siteSettings").doc("public").set({
+welcomeTitle:$("settingWelcomeTitle").value,
+welcome:$("settingWelcome").value,
+pix:$("settingPix").value,
+discord:$("settingDiscord").value
+},{merge:true});
+alert("Configurações salvas!");
+await loadSettings();
+}catch(e){alert(errorText(e))}
 }
-
 async function loadProducts(){
- try{
-  const s=await db.collection("products").get();
-  productsData=s.docs.map(d=>({id:d.id,...d.data()}));
-  renderProducts();
- }catch(e){$("products").textContent="Erro ao carregar produtos: "+errorText(e)}
+try{
+const s=await db.collection("products").get();
+productsData=s.docs.map(d=>({id:d.id,...d.data()}));
+renderProducts();
+}catch(e){$("products").textContent="Erro: "+errorText(e)}
 }
-
 function renderProducts(){
- const q=$("productSearch").value.toLowerCase();
- $("products").innerHTML="";
- productsData.filter(p=>p.active!==false&&
- (p.name||"").toLowerCase().includes(q)).forEach(p=>{
-  const div=document.createElement("div");
-  div.className="item";
-  const title=document.createElement("b");
-  title.textContent=p.name||"Produto";
-  const desc=document.createElement("p");
-  desc.textContent=p.description||"";
-  const price=document.createElement("p");
-  price.textContent="R$ "+Number(p.price||0).toFixed(2);
-  const b=document.createElement("button");
-  b.textContent="COMPRAR";
-  b.onclick=()=>buy(p);
-  div.append(title,desc,price,b);
-  $("products").appendChild(div);
- });
+const q=$("productSearch").value.toLowerCase();
+$("products").innerHTML="";
+productsData.filter(p=>p.active!==false&&(p.name||"").toLowerCase().includes(q)).forEach(p=>{
+const div=document.createElement("div");div.className="item";
+const title=document.createElement("b");title.textContent=p.name||"Produto";
+const desc=document.createElement("p");desc.textContent=p.description||"";
+const price=document.createElement("p");price.textContent="R$ "+Number(p.price||0).toFixed(2);
+const b=document.createElement("button");b.textContent="COMPRAR";b.onclick=()=>buy(p);
+div.append(title,desc,price,b);$("products").appendChild(div);
+});
 }
-
 async function buy(p){
- try{
-  const settings=(await db.collection("siteSettings").doc("public").get()).data()||{};
-  await db.collection("orders").add({
-   userId:user.uid,email:user.email,
-   productId:p.id,productName:p.name,
-   price:Number(p.price||0),
-   status:"Aguardando pagamento",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  alert("Pedido criado!\nChave Pix: "+(settings.pix||"Consulte a administração")+
-  "\nDiscord: "+(settings.discord||"Não informado"));
-  loadMyOrders();
- }catch(e){alert("Erro ao criar pedido: "+errorText(e))}
+try{
+const settings=(await db.collection("siteSettings").doc("public").get()).data()||{};
+await db.collection("orders").add({
+userId:user.uid,email:user.email,productId:p.id,productName:p.name,
+price:Number(p.price||0),status:"Aguardando pagamento",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+alert("Pedido criado!\nChave Pix: "+(settings.pix||"Consulte a administração")+"\nDiscord: "+(settings.discord||"Não informado"));
+loadMyOrders();
+}catch(e){alert("Erro: "+errorText(e))}
 }
-
 async function addProduct(){
- if(!admin)return;
- try{
-  const name=$("newProductName").value.trim();
-  const price=Number($("newProductPrice").value);
-  if(!name||!Number.isFinite(price)||price<0)throw new Error("Confira nome e preço.");
-  await db.collection("products").add({
-   name,description:$("newProductDescription").value,
-   price,active:true,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  $("newProductName").value="";
-  $("newProductDescription").value="";
-  $("newProductPrice").value="";
-  alert("Produto cadastrado!");
-  loadAdminSection("productsAdmin");
- }catch(e){alert(errorText(e))}
+if(!admin)return;
+try{
+const name=$("newProductName").value.trim(),price=Number($("newProductPrice").value);
+if(!name||!Number.isFinite(price)||price<0)throw new Error("Confira nome e preço.");
+await db.collection("products").add({
+name,description:$("newProductDescription").value,price,active:true,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("newProductName").value="";$("newProductDescription").value="";$("newProductPrice").value="";
+alert("Produto cadastrado!");
+loadAdminSection("productsAdmin");
+}catch(e){alert(errorText(e))}
 }
-
 async function loadChat(){
- try{
-  const ref=db.collection("messages").orderBy("createdAt","desc").limit(60);
-  unsubscribeMessages=ref.onSnapshot(s=>{
-   $("messages").innerHTML="";
-   s.docs.reverse().forEach(d=>{
-    const m=d.data(),div=document.createElement("div");
-    div.className="item";
-    div.textContent=(m.email||"Usuário")+": "+(m.text||"");
-    $("messages").appendChild(div);
-   });
-  },e=>$("chatStatus").textContent=errorText(e));
- }catch(e){$("chatStatus").textContent=errorText(e)}
+try{
+const ref=db.collection("messages").orderBy("createdAt","desc").limit(60);
+unsubscribeMessages=ref.onSnapshot(s=>{
+$("messages").innerHTML="";
+s.docs.reverse().forEach(d=>{
+const m=d.data(),div=document.createElement("div");div.className="item";
+div.textContent=(m.email||"Usuário")+": "+(m.text||"");
+$("messages").appendChild(div);
+});
+},e=>$("chatStatus").textContent=errorText(e));
+}catch(e){$("chatStatus").textContent=errorText(e)}
 }
-
 async function sendMessage(){
- try{
-  const text=$("chatText").value.trim();
-  if(!text)throw new Error("Digite uma mensagem.");
-  await db.collection("messages").add({
-   uid:user.uid,email:user.email,text,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  $("chatText").value="";
-  $("chatStatus").textContent="Mensagem enviada!";
- }catch(e){$("chatStatus").textContent=errorText(e)}
+try{
+const text=$("chatText").value.trim();
+if(!text)throw new Error("Digite uma mensagem.");
+await db.collection("messages").add({
+uid:user.uid,email:user.email,text,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("chatText").value="";$("chatStatus").textContent="Mensagem enviada!";
+}catch(e){$("chatStatus").textContent=errorText(e)}
+}async function createTicket(){
+try{
+const title=$("ticketTitle").value.trim(),text=$("ticketText").value.trim();
+if(!title||!text)throw new Error("Preencha o assunto e a mensagem.");
+await db.collection("tickets").add({
+uid:user.uid,email:user.email,title,text,status:"Aberto",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("ticketTitle").value="";$("ticketText").value="";
+$("ticketStatus").textContent="Ticket enviado!";
+await loadMyTickets();
+}catch(e){$("ticketStatus").textContent=errorText(e)}
 }
-
-async function createTicket(){
- try{
-  const title=$("ticketTitle").value.trim();
-  const text=$("ticketText").value.trim();
-  if(!title||!text)throw new Error("Preencha o assunto e a mensagem.");
-  await db.collection("tickets").add({
-   uid:user.uid,email:user.email,title,text,status:"Aberto",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  $("ticketTitle").value="";
-  $("ticketText").value="";
-  $("ticketStatus").textContent="Ticket enviado!";
-  loadMyTickets();
- }catch(e){$("ticketStatus").textContent=errorText(e)}
-}
-
 async function loadMyTickets(){
- try{
-  const s=await db.collection("tickets").where("uid","==",user.uid).get();
-  $("myTickets").innerHTML="";
-  s.forEach(d=>{
-   const t=d.data(),b=document.createElement("button");
-   b.className="secondary";
-   b.textContent=t.title+" — "+t.status;
-   b.onclick=()=>openTicket(d.id);
-   $("myTickets").appendChild(b);
-  });
- }catch(e){$("myTickets").textContent=errorText(e)}
+try{
+const s=await db.collection("tickets").where("uid","==",user.uid).get();
+$("myTickets").innerHTML="";
+s.forEach(d=>{
+const t=d.data(),b=document.createElement("button");
+b.className="secondary";b.textContent=t.title+" — "+t.status;
+b.onclick=()=>openTicket(d.id);
+$("myTickets").appendChild(b);
+});
+}catch(e){$("myTickets").textContent=errorText(e)}
 }
-
 async function openTicket(id){
- currentTicket=id;
- $("ticketConversation").classList.remove("hidden");
- await loadReplies();
+currentTicket=id;
+$("ticketConversation").classList.remove("hidden");
+await loadReplies();
 }
-
 async function loadReplies(){
- try{
-  const s=await db.collection("tickets").doc(currentTicket)
-   .collection("replies").orderBy("createdAt").get();
-  $("ticketReplies").innerHTML="";
-  s.forEach(d=>{
-   const r=d.data(),div=document.createElement("div");
-   div.className="item";
-   div.textContent=(r.email||"Usuário")+": "+r.text;
-   $("ticketReplies").appendChild(div);
-  });
- }catch(e){$("ticketReplies").textContent=errorText(e)}
+try{
+const s=await db.collection("tickets").doc(currentTicket).collection("replies").orderBy("createdAt").get();
+$("ticketReplies").innerHTML="";
+s.forEach(d=>{
+const r=d.data(),div=document.createElement("div");
+div.className="item";div.textContent=(r.email||"Usuário")+": "+r.text;
+$("ticketReplies").appendChild(div);
+});
+}catch(e){$("ticketReplies").textContent=errorText(e)}
 }
-
 async function sendReply(){
- try{
-  const text=$("replyText").value.trim();
-  if(!text||!currentTicket)throw new Error("Escreva uma resposta.");
-  await db.collection("tickets").doc(currentTicket).collection("replies").add({
-   uid:user.uid,email:user.email,text,admin,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  $("replyText").value="";
-  $("replyStatus").textContent="Resposta enviada!";
-  loadReplies();
- }catch(e){$("replyStatus").textContent=errorText(e)}
+try{
+const text=$("replyText").value.trim();
+if(!text||!currentTicket)throw new Error("Escreva uma resposta.");
+await db.collection("tickets").doc(currentTicket).collection("replies").add({
+uid:user.uid,email:user.email,text,admin,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("replyText").value="";$("replyStatus").textContent="Resposta enviada!";
+await loadReplies();
+}catch(e){$("replyStatus").textContent=errorText(e)}
 }
-
 async function sellerRequest(){
- try{
-  const description=$("sellerDescription").value.trim();
-  if(!description)throw new Error("Escreva sua solicitação.");
-  await db.collection("sellerRequests").doc(user.uid).set({
-   uid:user.uid,email:user.email,description,status:"Pendente",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  $("sellerDescription").value="";
-  $("sellerStatus").textContent="Solicitação enviada!";
- }catch(e){$("sellerStatus").textContent=errorText(e)}
+try{
+const description=$("sellerDescription").value.trim();
+if(!description)throw new Error("Escreva sua solicitação.");
+await db.collection("sellerRequests").doc(user.uid).set({
+uid:user.uid,email:user.email,description,status:"Pendente",
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("sellerDescription").value="";
+$("sellerStatus").textContent="Solicitação enviada!";
+}catch(e){$("sellerStatus").textContent=errorText(e)}
 }
-
 async function loadMyOrders(){
- try{
-  const s=await db.collection("orders").where("userId","==",user.uid).get();
-  $("myOrders").innerHTML="";
-  s.forEach(d=>{
-   const x=d.data(),div=document.createElement("div");
-   div.className="item";
-   div.textContent=(x.productName||"Produto")+" — R$ "+
-   Number(x.price||0).toFixed(2)+" — "+x.status;
-   $("myOrders").appendChild(div);
-  });
- }catch(e){$("myOrders").textContent=errorText(e)}
+try{
+const s=await db.collection("orders").where("userId","==",user.uid).get();
+$("myOrders").innerHTML="";
+s.forEach(d=>{
+const x=d.data(),div=document.createElement("div");
+div.className="item";
+div.textContent=(x.productName||"Produto")+" — R$ "+Number(x.price||0).toFixed(2)+" — "+x.status;
+$("myOrders").appendChild(div);
+});
+}catch(e){$("myOrders").textContent=errorText(e)}
 }
-
 async function loadAnnouncements(){
- try{
-  const s=await db.collection("announcements").orderBy("createdAt","desc").limit(30).get();
-  $("announcements").innerHTML="";
-  s.forEach(d=>{
-   const div=document.createElement("div");
-   div.className="item";
-   div.textContent=d.data().text||"";
-   $("announcements").appendChild(div);
-  });
- }catch(e){$("announcements").textContent=errorText(e)}
+try{
+const s=await db.collection("announcements").orderBy("createdAt","desc").limit(30).get();
+$("announcements").innerHTML="";
+s.forEach(d=>{
+const div=document.createElement("div");
+div.className="item";div.textContent=d.data().text||"";
+$("announcements").appendChild(div);
+});
+}catch(e){$("announcements").textContent=errorText(e)}
 }
-
 async function addAnnouncement(){
- if(!admin)return;
- try{
-  const text=$("announcementText").value.trim();
-  if(!text)throw new Error("Escreva um aviso.");
-  await db.collection("announcements").add({
-   text,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  $("announcementText").value="";
-  loadAnnouncements();
-  loadAdminSection("annAdmin");
- }catch(e){alert(errorText(e))}
+if(!admin)return;
+try{
+const text=$("announcementText").value.trim();
+if(!text)throw new Error("Escreva um aviso.");
+await db.collection("announcements").add({
+text,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("announcementText").value="";
+await loadAnnouncements();
+await loadAdminSection("annAdmin");
+}catch(e){alert(errorText(e))}
 }
-
+async function addAdmin(){
+if(!admin||user.email.toLowerCase()!==OWNER){
+alert("Somente o proprietário pode adicionar administradores.");
+return;
+}
+try{
+const email=$("newAdminEmail").value.trim().toLowerCase();
+if(!email)throw new Error("Digite o e-mail.");
+await db.collection("admins").doc(email).set({
+email,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+});
+$("newAdminEmail").value="";
+alert("Administrador adicionado!");
+await loadAdminSection("adminsAdmin");
+}catch(e){alert(errorText(e))}
+}
+async function removeAdmin(email){
+if(user.email.toLowerCase()!==OWNER)return;
+if(!confirm("Remover este administrador?"))return;
+try{
+await db.collection("admins").doc(email).delete();
+await loadAdminSection("adminsAdmin");
+}catch(e){alert(errorText(e))}
+}
 async function loadAdmin(){
- if(admin)loadAdminSection("dashboard");
+if(admin)await loadAdminSection("dashboard");
 }
-
 async function loadAdminSection(id){
- if(!admin)return;
- try{
-  if(id==="dashboard"){
-   const [p,o,t,s]=await Promise.all([
-    db.collection("products").get(),
-    db.collection("orders").get(),
-    db.collection("tickets").get(),
-    db.collection("sellerRequests").get()
-   ]);
-   $("stats").textContent="Produtos: "+p.size+
-   " | Pedidos: "+o.size+" | Tickets: "+t.size+
-   " | Solicitações de vendedores: "+s.size;
-  }
-
-  if(id==="productsAdmin"){
-   const s=await db.collection("products").get();
-   $("adminProducts").innerHTML="";
-   s.forEach(d=>{
-    const p=d.data(),div=document.createElement("div");
-    div.className="item";
-    const name=document.createElement("b");
-    name.textContent=p.name||"Produto";
-    const price=document.createElement("input");
-    price.type="number";price.step="0.01";price.value=p.price||0;
-    const save=document.createElement("button");
-    save.textContent="SALVAR PREÇO";
-    save.onclick=async()=>{
-     try{
-      await d.ref.update({price:Number(price.value)});
-      alert("Preço atualizado!");
-     }catch(e){alert(errorText(e))}
-    };
-    const toggle=document.createElement("button");
-    toggle.className="secondary";
-    toggle.textContent=p.active===false?"ATIVAR":"DESATIVAR";
-    toggle.onclick=async()=>{
-     await d.ref.update({active:p.active===false});
-     loadAdminSection(id);
-    };
-    const del=document.createElement("button");
-    del.className="danger";del.textContent="EXCLUIR";
-    del.onclick=async()=>{
-     if(confirm("Excluir produto?")){
-      await d.ref.delete();loadAdminSection(id);
-     }
-    };
-    div.append(name,price,save,toggle,del);
-    $("adminProducts").appendChild(div);
-   });
-  }
-
-  if(id==="ordersAdmin"){
-   const s=await db.collection("orders").get();
-   $("adminOrders").innerHTML="";
-   s.forEach(d=>{
-    const x=d.data(),div=
+if(!admin)return;
+try{
+if(id==="dashboard"){
+const [p,o,t,s]=await Promise.all([
+db.collection("products").get(),
+db.collection("orders").get(),
+db.collection("tickets").get(),
+db.collection("sellerRequests").get()
+]);
+$("stats").textContent="Produtos: "+p.size+" | Pedidos: "+o.size+" | Tickets: "+t.size+" | Solicitações: "+s.size;
+}
+if(id==="productsAdmin"){
+const s=await db.collection("products").get();
+$("adminProducts").innerHTML="";
+s.forEach(d=>{
+const p=d.data(),div=document.createElement("div");div.className="item";
+const name=document.createElement("b");name.textContent=p.name||"Produto";
+const price=document.createElement("input");price.type="number";price.step="0.01";price.value=p.price||0;
+const save=document.createElement("button");save.textContent="SALVAR PREÇO";
+save.onclick=async()=>{
+try{
+const n=Number(price.value);
+if(!Number.isFinite(n)||n<0)throw new Error("Preço inválido.");
+await d.ref.update({price:n});alert("Preço atualizado!");
+}catch(e){alert(errorText(e))}
+};
+const toggle=document.createElement("button");toggle.className="secondary";
+toggle.textContent=p.active===false?"ATIVAR":"DESATIVAR";
+toggle.onclick=async()=>{await d.ref.update({active:p.active===false});loadAdminSection(id)};
+const del=document.createElement("button");del.className="danger";del.textContent="EXCLUIR";
+del.onclick=async()=>{if(confirm("Excluir produto?")){await d.ref.delete();loadAdminSection(id)}};
+div.append(name,price,save,toggle,del);$("adminProducts").appendChild(div);
+});
+}
+if(id==="ordersAdmin"){
+const s=await db.collection("orders").get();
+$("adminOrders").innerHTML="";
+s.forEach(d=>{
+const x=d.data(),div=document.createElement("div");div.className="item";
+const info=document.createElement("p");
+info.textContent=(x.productName||"Produto")+" — "+(x.email||"")+" — R$ "+Number(x.price||0).toFixed(2);
+const status=document.createElement("select");
+["Aguardando pagamento","Pago","Em processamento","Concluído","Cancelado"].forEach(v=>{
+const op=document.createElement("option");op.value=v;op.textContent=v;
+status.appendChild(op);
+});
+status.value=x.status||"Aguardando pagamento";
+const save=document.createElement("button");save.textContent="ATUALIZAR PEDIDO";
+save.onclick=async()=>{await d.ref.update({status:status.value});alert("Pedido atualizado!")};
+div.append(info,status,save);$("adminOrders").appendChild(div);
+});
+}
+if(id==="chatAdmin"){
+const s=await db.collection("messages").orderBy("createdAt","desc").limit(100).get();
+$("adminMessages").innerHTML="";
+s.forEach(d=>{
+const m=d.data(),div=document.createElement("div");div.className="item";
+const info=document.createElement("p");info.textContent=(m.email||"Usuário")+": "+m.text;
+const del=document.createElement("button");del.className="danger";del.textContent="APAGAR MENSAGEM";
+del.onclick=async()=>{if(confirm("Apagar mensagem?")){await d.ref.delete();loadAdminSection(id)}};
+div.append(info,del);$("adminMessages").appendChild(div);
+});
+}
+if(id==="ticketsAdmin"){
+const s=await db.collection("tickets").get();
+$("adminTickets").innerHTML="";
+s.forEach(d=>{
+const t=d.data(),div=document.createElement("div");div.className="item";
+const info=document.createElement("p");info.textContent=t.title+" — "+t.email+" — "+t.status;
+const close=document.createElement("button");close.textContent="FECHAR TICKET";
+close.onclick=async()=>{await d.ref.update({status:"Fechado"});loadAdminSection(id)};
+div.append(info,close);$("adminTickets").appendChild(div);
+});
+}
+if(id==="sellersAdmin"){
+const s=await db.collection("sellerRequests").get();
+$("adminSellers").innerHTML="";
+s.forEach(d=>{
+const x=d.data(),div=document.createElement("div");div.className="item";
+const info=document.createElement("p");info.textContent=(x.email||"")+" — "+x.description+" — "+x.status;
+const approve=document.createElement("button");approve.textContent="APROVAR";
+approve.onclick=async()=>{await d.ref.update({status:"Aprovado"});loadAdminSection(id)};
+const reject=document.createElement("button");reject.className="danger";reject.textContent="RECUSAR";
+reject.onclick=async()=>{await d.ref.update({status:"Recusado"});loadAdminSection(id)};
+div.append(info,approve,reject);$("adminSellers").appendChild(div);
+});
+}
+if(id==="annAdmin"){
+const s=await db.collection("announcements").orderBy("createdAt","desc").get();
+$("adminAnnouncements").innerHTML="";
+s.forEach(d=>{
+const div=document.createElement("div");div.className="item";
+const info=document.createElement("p");info.textContent=d.data().text||"";
+const del=document.createElement("button");del.className="danger";del.textContent="EXCLUIR AVISO";
+del.onclick=async()=>{if(confirm("Excluir aviso?")){await d.ref.delete();loadAnnouncements();loadAdminSection(id)}};
+div.append(info,del);$("adminAnnouncements").appendChild(div);
+});
+}
+if(id==="adminsAdmin"){
+const s=await db.collection("admins").get();
+$("adminList").innerHTML="";
+s.forEach(d=>{
+const div=document.createElement("div");div.className="item";
+const info=document.createElement("span");info.textContent=d.id;
+div.appendChild(info);
+if(user.email.toLowerCase()===OWNER){
+const del=document.createElement("button");del.className="danger";del.textContent="REMOVER";
+del.onclick=()=>removeAdmin(d.id);div.appendChild(del);
+}
+$("adminList").appendChild(div);
+});
+}
+}catch(e){
+const target=$(id==="dashboard"?"stats":id==="productsAdmin"?"adminProducts":id==="ordersAdmin"?"adminOrders":id==="chatAdmin"?"adminMessages":id==="ticketsAdmin"?"adminTickets":id==="sellersAdmin"?"adminSellers":id==="adminsAdmin"?"adminList":"adminAnnouncements");
+if(target)target.textContent="Erro: "+errorText(e);
+}
+}
+</script>
+</body>
+</html>
